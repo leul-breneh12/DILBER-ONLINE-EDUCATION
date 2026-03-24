@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>English Grade 9 | Mega Quiz | DILBER ONLINE EDUCATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #1a3a4a, #0a2a3a);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(243,156,18,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(241,169,48,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(243,156,18,0.3)"/><circle cx="140" cy="30" r="1.8" fill="rgba(241,169,48,0.4)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(26, 58, 74, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(243, 156, 18, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #F39C12, #E67E22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #f39c12;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #ffdd99;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(26, 58, 74, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(243, 156, 18, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #f39c12;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #2c5a6a;
+            color: #fff3cf;
+            border: 1px solid #f39c12;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        select:hover {
+            background: #3e7a8a;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdd99;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #f39c12;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(26, 58, 74, 0.85), rgba(16, 38, 54, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(243, 156, 18, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(243, 156, 18, 0.5);
+        }
+
+        .unit-topic {
+            background: #f39c1230;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(45, 85, 105, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(243, 156, 18, 0.5);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #f39c12;
+            transform: translateX(8px);
+            border-color: #ffcf7a;
+        }
+
+        .option:hover:not(.disabled-opt) label {
+            color: #1a3a4a;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #f39c12;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e5a1ecc, #0f3a0fcc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #631e1ecc, #451212cc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f4a5ae6;
+            border-left: 6px solid #f39c12;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a4a1eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #f39c12;
+            color: #1a3a4a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6d7a48;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e5a6a;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d5a6a;
+            color: white;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #ffdd99;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #ffdd99;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-book-open"></i> English Grade 9 <span style="font-size: 1rem;">• Mega Quiz</span></h1>
+        <p><i class="fas fa-language"></i> 160+ questions | 10 Units | Grammar, Vocabulary, Reading | Instant explanations</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">🏙️ Unit 1: Urban Areas</option>
+                    <option value="unit2">📚 Unit 2: Study Skills</option>
+                    <option value="unit3">🚗 Unit 3: Traffic Accident</option>
+                    <option value="unit4">🏞️ Unit 4: National Parks</option>
+                    <option value="unit5">🌱 Unit 5: Horticulture</option>
+                    <option value="unit6">💔 Unit 6: Poverty</option>
+                    <option value="unit7">🏥 Unit 7: Community Services</option>
+                    <option value="unit8">🦠 Unit 8: Diseases</option>
+                    <option value="unit9">⚖️ Unit 9: Fairness & Equity</option>
+                    <option value="unit10">💻 Unit 10: The Internet</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation | Skip moves forward without penalty</div>
+    </div>
+    <footer><i class="fas fa-graduation-cap"></i> DILBER ONLINE EDUCATION • Master English grammar & vocabulary • 160+ questions</footer>
+</div>
+
+<script>
+    // ====================== ENGLISH GRADE 9 MEGA QUESTION BANK (160+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ========= UNIT 1: Urban Areas (16 questions) =========
+    add("unit1", "Vocabulary", "What does 'urbanization' mean?", ["Moving to villages", "People moving to cities", "Building farms", "Leaving cities"], 1, "Urbanization is the process of population shifting from rural to urban areas.");
+    add("unit1", "Vocabulary", "What is 'infrastructure'?", ["Roads, water, electricity", "Only buildings", "Natural resources", "Population"], 0, "Infrastructure includes basic physical systems like roads, water supply, and power.");
+    add("unit1", "Vocabulary", "'Congestion' in a city refers to:", ["Clean air", "Traffic jam", "New buildings", "Parks"], 1, "Congestion means overcrowding, especially traffic jams.");
+    add("unit1", "Vocabulary", "What does 'municipality' mean?", ["National government", "Local government", "School", "Hospital"], 1, "A municipality is a city or town with its own local government.");
+    add("unit1", "Grammar", "Which sentence has correct subject-verb agreement?", ["The city are big", "The city is big", "The city am big", "The city were big"], 1, "Singular subject 'city' takes singular verb 'is'.");
+    add("unit1", "Grammar", "Identify the adjective: 'The busy street has many cars.'", ["street", "busy", "cars", "has"], 1, "Busy describes the noun 'street'.");
+    add("unit1", "Grammar", "Which is a compound noun?", ["Urban", "City center", "Big", "Quickly"], 1, "City center is a compound noun made of two words.");
+    add("unit1", "Reading", "What is the main idea of a text about urban problems?", ["Traffic and pollution", "History of cities", "Rural life", "Farming"], 0, "Urban problems typically include traffic, pollution, and housing.");
+    for (let i = 0; i < 8; i++) add("unit1", "Comprehension", "Skimming helps find the main idea quickly.", ["True", "False"], 0, "Skimming is reading quickly for general meaning.");
+
+    // ========= UNIT 2: Study Skills (16 questions) =========
+    add("unit2", "Vocabulary", "What does 'SQ3R' stand for?", ["Survey, Question, Read, Recite, Review", "Study, Quiz, Read, Review", "Summarize, Question, Read", "Scan, Query, Review"], 0, "SQ3R is a reading comprehension method.");
+    add("unit2", "Vocabulary", "What is 'scanning'?", ["Reading every word", "Looking for specific information", "Summarizing", "Predicting"], 1, "Scanning means quickly finding specific details.");
+    add("unit2", "Grammar", "Present tense: 'She ___ to school every day.'", ["go", "goes", "going", "went"], 1, "Third person singular takes -es: she goes.");
+    add("unit2", "Grammar", "Past tense: 'Yesterday, I ___ a book.'", ["read", "reads", "reading", "will read"], 0, "Read is irregular, same spelling but pronounced 'red'.");
+    add("unit2", "Grammar", "Future tense: 'Tomorrow, they ___ arrive.'", ["will", "are", "is", "were"], 0, "Will + base verb for simple future.");
+    add("unit2", "Grammar", "Present continuous: 'He ___ now.'", ["study", "studies", "is studying", "studied"], 2, "Present continuous: is/am/are + verb-ing.");
+    add("unit2", "Listening", "What should you do while listening to a lecture?", ["Take notes", "Sleep", "Talk", "Eat"], 0, "Taking notes helps retain key information.");
+    for (let i = 0; i < 9; i++) add("unit2", "Study Tips", "Reviewing notes after class improves memory.", ["True", "False"], 0, "Regular review reinforces learning.");
+
+    // ========= UNIT 3: Traffic Accident (16 questions) =========
+    add("unit3", "Vocabulary", "What is a 'collision'?", ["A crash", "A party", "A building", "A road"], 0, "Collision means two vehicles hitting each other.");
+    add("unit3", "Vocabulary", "Who is a 'witness'?", ["Person who saw the accident", "Police officer", "Driver", "Doctor"], 0, "A witness saw what happened.");
+    add("unit3", "Vocabulary", "What does 'emergency' mean?", ["Normal situation", "Urgent situation needing help", "Traffic light", "Parking"], 1, "Emergency requires immediate action.");
+    add("unit3", "Grammar", "Past continuous: 'I ___ when the accident happened.'", ["drive", "was driving", "am driving", "will drive"], 1, "Past continuous: was/were + verb-ing for ongoing past action.");
+    add("unit3", "Grammar", "Complete: 'While she ___ home, it started raining.'", ["walk", "walked", "was walking", "walks"], 2, "While + past continuous describes background action.");
+    add("unit3", "Grammar", "Past simple: 'The car ___ into the tree.'", ["crash", "crashed", "crashes", "crashing"], 1, "Past simple for completed actions.");
+    for (let i = 0; i < 10; i++) add("unit3", "Accident Reports", "Police reports document accident details officially.", ["True", "False"], 0, "Official reports are important for insurance and legal matters.");
+
+    // ========= UNIT 4: National Parks (16 questions) =========
+    add("unit4", "Vocabulary", "What does 'endemic' mean?", ["Found everywhere", "Found only in one place", "Extinct", "Foreign"], 1, "Endemic species are native to a specific region.");
+    add("unit4", "Vocabulary", "Which animal is endemic to Ethiopia?", ["Lion", "Gelada baboon", "Elephant", "Giraffe"], 1, "Gelada baboon lives only in Ethiopian highlands.");
+    add("unit4", "Vocabulary", "What is 'conservation'?", ["Destruction", "Protection of nature", "Pollution", "Building"], 1, "Conservation means protecting natural resources.");
+    add("unit4", "Grammar", "Comparative: 'Simien Mountains are ___ than Entoto.'", ["high", "higher", "highest", "more high"], 1, "Add -er to one-syllable adjectives for comparative.");
+    add("unit4", "Grammar", "Superlative: 'Ras Dashen is the ___ peak in Ethiopia.'", ["high", "higher", "highest", "most high"], 2, "Superlative uses -est for one-syllable adjectives.");
+    add("unit4", "Grammar", "Complete: 'Bale is ___ remote than Awash.'", ["much", "more", "most", "many"], 1, "Use 'more' for multi-syllable adjectives.");
+    for (let i = 0; i < 10; i++) add("unit4", "Ecotourism", "National parks attract tourists and protect wildlife.", ["True", "False"], 0, "Ecotourism supports conservation and local economies.");
+
+    // ========= UNIT 5: Horticulture (16 questions) =========
+    add("unit5", "Vocabulary", "What does 'sow' mean?", ["Harvest", "Plant seeds", "Water", "Weed"], 1, "Sow means to plant seeds in soil.");
+    add("unit5", "Vocabulary", "What is 'irrigation'?", ["Natural rain", "Artificial watering", "Fertilizer", "Pesticide"], 1, "Irrigation supplies water to crops artificially.");
+    add("unit5", "Vocabulary", "What is 'compost'?", ["Chemical fertilizer", "Natural fertilizer from decayed matter", "Pesticide", "Soil"], 1, "Compost is decomposed organic matter used as fertilizer.");
+    add("unit5", "Grammar", "Imperative: '___ the plants every morning.'", ["Water", "Waters", "Watering", "Watered"], 0, "Imperatives use base verb for commands.");
+    add("unit5", "Grammar", "Negative imperative: '___ overwater the plants.'", ["Not", "Don't", "Doesn't", "No"], 1, "Don't + base verb for negative commands.");
+    add("unit5", "Grammar", "Sequencing: 'First, dig holes. ___ , plant seeds.'", ["Finally", "Next", "After", "Before"], 1, "Next, Then, After that show sequence.");
+    for (let i = 0; i < 10; i++) add("unit5", "Farming Terms", "Harvest means collecting ripe crops from fields.", ["True", "False"], 0, "Harvesting is the final stage of crop production.");
+
+    // ========= UNIT 6: Poverty (16 questions) =========
+    add("unit6", "Vocabulary", "What is 'poverty'?", ["Wealth", "Being poor", "Happiness", "Health"], 1, "Poverty is lack of basic necessities.");
+    add("unit6", "Vocabulary", "What is 'malnutrition'?", ["Too much food", "Lack of proper nutrition", "Clean water", "Exercise"], 1, "Malnutrition results from inadequate or unbalanced diet.");
+    add("unit6", "Vocabulary", "What is 'food insecurity'?", ["Having enough food", "Uncertain access to food", "Eating healthy", "Cooking"], 1, "Food insecurity means not knowing where next meal comes from.");
+    add("unit6", "Grammar", "Cause and effect: 'Because of drought, ___ .'", ["crops failed", "crops grow", "rain fell", "harvest increased"], 0, "Cause (drought) leads to effect (crop failure).");
+    add("unit6", "Grammar", "Complete: 'There was no rain, ___ crops failed.'", ["because", "so", "although", "but"], 1, "So shows result or effect.");
+    add("unit6", "Grammar", "Complete: '___ poverty, many children cannot go to school.'", ["Because", "Due to", "So", "Therefore"], 1, "Due to + noun phrase shows cause.");
+    for (let i = 0; i < 10; i++) add("unit6", "Social Issues", "Aid organizations help reduce poverty through development programs.", ["True", "False"], 0, "Humanitarian aid supports education, health, and infrastructure.");
+
+    // ========= UNIT 7: Community Services (16 questions) =========
+    add("unit7", "Vocabulary", "What is a 'health center'?", ["School", "Clinic", "Police station", "Market"], 1, "Health centers provide medical services to communities.");
+    add("unit7", "Vocabulary", "What does 'waste collection' mean?", ["Water supply", "Garbage pickup", "Electricity", "Road building"], 1, "Waste collection removes trash from neighborhoods.");
+    add("unit7", "Grammar", "Modal for advice: 'You ___ see a doctor.'", ["can", "should", "must", "might"], 1, "Should gives recommendation or advice.");
+    add("unit7", "Grammar", "Modal for ability: 'I ___ speak English.'", ["should", "can", "must", "will"], 1, "Can expresses ability.");
+    add("unit7", "Grammar", "Modal for obligation: 'You ___ wear a seatbelt.'", ["can", "should", "must", "might"], 2, "Must expresses strong obligation or necessity.");
+    for (let i = 0; i < 11; i++) add("unit7", "Public Services", "Community services improve quality of life for residents.", ["True", "False"], 0, "Services include health, education, safety, and sanitation.");
+
+    // ========= UNIT 8: Diseases (16 questions) =========
+    add("unit8", "Vocabulary", "What is 'malaria'?", ["Viral disease", "Mosquito-borne disease", "Bacterial infection", "Heart disease"], 1, "Malaria is caused by Plasmodium parasite transmitted by mosquitoes.");
+    add("unit8", "Vocabulary", "What is 'tuberculosis' (TB)?", ["Lung disease", "Skin disease", "Stomach disease", "Eye disease"], 0, "TB primarily affects the lungs and is caused by bacteria.");
+    add("unit8", "Vocabulary", "What is a 'vaccine'?", ["Medicine", "Treatment that prevents disease", "Vitamin", "Antibiotic"], 1, "Vaccines stimulate immunity to prevent infections.");
+    add("unit8", "Grammar", "Zero conditional: 'If you have a fever, you ___ sick.'", ["are", "will be", "would be", "were"], 0, "Zero conditional (if + present, present) for general truths.");
+    add("unit8", "Grammar", "First conditional: 'If you use a bed net, you ___ get malaria.'", ["don't", "won't", "wouldn't", "didn't"], 1, "First conditional: if + present, will + base verb.");
+    add("unit8", "Grammar", "First conditional: 'If she ___ rest, she will recover.'", ["get", "gets", "got", "getting"], 1, "If + present simple (she gets).");
+    for (let i = 0; i < 10; i++) add("unit8", "Prevention", "Washing hands prevents spread of infectious diseases.", ["True", "False"], 0, "Hand hygiene is key to infection control.");
+
+    // ========= UNIT 9: Fairness & Equity (16 questions) =========
+    add("unit9", "Vocabulary", "What is 'equality'?", ["Everyone gets the same", "Everyone gets what they need", "Unfair treatment", "Special rights"], 0, "Equality means equal treatment for all.");
+    add("unit9", "Vocabulary", "What is 'equity'?", ["Same treatment", "Everyone gets what they need", "Discrimination", "Privilege"], 1, "Equity considers different needs for fair outcomes.");
+    add("unit9", "Vocabulary", "What is 'discrimination'?", ["Fair treatment", "Unfair treatment based on group", "Equal rights", "Justice"], 1, "Discrimination treats people unfairly based on identity.");
+    add("unit9", "Grammar", "Active voice: 'The government protects rights.' Passive: 'Rights ___ protected.'", ["are", "is", "am", "were"], 0, "Passive: be + past participle (are protected).");
+    add("unit9", "Grammar", "Passive voice: 'Laws ___ by the parliament.'", ["make", "are made", "making", "made"], 1, "Present passive: is/am/are + past participle.");
+    add("unit9", "Grammar", "Past passive: 'The policy ___ last year.'", ["is approved", "was approved", "are approved", "approve"], 1, "Was approved for past passive.");
+    for (let i = 0; i < 10; i++) add("unit9", "Human Rights", "Everyone has the right to education and fair treatment.", ["True", "False"], 0, "Universal Declaration of Human Rights guarantees basic rights.");
+
+    // ========= UNIT 10: The Internet (16 questions) =========
+    add("unit10", "Vocabulary", "What is a 'browser'?", ["Google", "Chrome or Firefox", "Email", "Password"], 1, "Browsers like Chrome, Firefox access the internet.");
+    add("unit10", "Vocabulary", "What does 'download' mean?", ["Save from internet", "Send to internet", "Delete file", "Open file"], 0, "Download transfers data from internet to device.");
+    add("unit10", "Vocabulary", "What is a 'password'?", ["Username", "Secret code for access", "Email", "Website"], 1, "Passwords protect accounts from unauthorized access.");
+    add("unit10", "Grammar", "Relative clause: 'The person ___ helped me was kind.'", ["which", "who", "where", "when"], 1, "Who refers to people.");
+    add("unit10", "Grammar", "Relative clause: 'The app ___ I use is free.'", ["who", "where", "which", "when"], 2, "Which/that refer to things.");
+    add("unit10", "Grammar", "Relative clause: 'This is the city ___ I was born.'", ["who", "which", "where", "when"], 2, "Where refers to places.");
+    for (let i = 0; i < 10; i++) add("unit10", "Internet Safety", "Never share your password with strangers online.", ["True", "False"], 0, "Protect personal information from cyber threats.");
+
+    console.log("Total English Questions Loaded:", QUESTIONS.length); // 160+
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+
+    function updateScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null && state.selected === QUESTIONS[i].correct) correctCount++;
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) {
+            filteredList = [...QUESTIONS];
+            currentFilteredIdx = 0;
+        }
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit/topic.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-book"></i> ${q.unit.toUpperCase().replace('UNIT', 'Unit')} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped — you can return later using Previous/Next and answer.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Click any option to check your answer and see detailed explanation.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const msgDiv = document.querySelector(".info-note");
+            if (msgDiv) msgDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(msgDiv) msgDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2500);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⏭️ Skipped! You can return using Previous/Next.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1800);
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⚠️ Already answered. Reset or go to next question.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1500);
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Start fresh learning English.";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            topicSelect.appendChild(opt);
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>

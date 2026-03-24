@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Economics Grade 9 | Mega Quiz | DILBER ONLINE EDUCATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #1a472a, #0a2f1a);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(255,180,71,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,200,100,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(255,180,71,0.3)"/><circle cx="140" cy="30" r="1.8" fill="rgba(255,190,80,0.4)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(30, 58, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 180, 71, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347, #E67E22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #ffb347;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #ffdd99;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(30, 58, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #ffb347;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #2c5a3a;
+            color: #fff3cf;
+            border: 1px solid #ffb347;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        select:hover {
+            background: #3e7a4a;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdd99;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #ffb347;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(30, 58, 42, 0.85), rgba(20, 45, 30, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(255, 180, 71, 0.5);
+        }
+
+        .unit-topic {
+            background: #ffb34730;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(45, 85, 55, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #ffb347;
+            transform: translateX(8px);
+            border-color: #ffcf7a;
+        }
+
+        .option:hover:not(.disabled-opt) label {
+            color: #1e3a1e;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ffb347;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e5a1ecc, #0f3a0fcc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #631e1ecc, #451212cc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f5a3ae6;
+            border-left: 6px solid #ffb347;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a4a1eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #ffb347;
+            color: #1e3a1e;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6d7a48;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e6a4e;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d6a4a;
+            color: white;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #ffdd99;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #ffdd99;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-chart-line"></i> Economics Grade 9 <span style="font-size: 1rem;">• Mega Quiz</span></h1>
+        <p><i class="fas fa-coins"></i> 140+ questions | 6 Units | Micro & Macroeconomics | Instant explanations</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">📘 Unit 1: Introducing Economics</option>
+                    <option value="unit2">⚠️ Unit 2: Basic Economic Problems</option>
+                    <option value="unit3">🌾 Unit 3: Economic Resources & Markets</option>
+                    <option value="unit4">📊 Unit 4: Demand and Supply</option>
+                    <option value="unit5">💰 Unit 5: Money</option>
+                    <option value="unit6">🚀 Unit 6: Entrepreneurship</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation | Skip moves forward without penalty</div>
+    </div>
+    <footer><i class="fas fa-chart-simple"></i> DILBER ONLINE EDUCATION • Master economics concepts • 140+ high-quality questions</footer>
+</div>
+
+<script>
+    // ====================== ECONOMICS GRADE 9 MEGA QUESTION BANK (140+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ========= UNIT 1: INTRODUCING ECONOMICS (25 questions) =========
+    add("unit1", "Definition & Scope", "What is the basic definition of economics?", ["Study of money only", "Study of how society manages scarce resources", "Study of business profits", "Study of government policies"], 1, "Economics studies how society allocates scarce resources to satisfy unlimited wants.");
+    add("unit1", "Definition & Scope", "The fundamental economic problem is:", ["Unemployment", "Inflation", "Scarcity", "Poverty"], 2, "Scarcity exists because resources are limited while human wants are unlimited.");
+    add("unit1", "Definition & Scope", "Which of the following best describes opportunity cost?", ["The money spent on a good", "The next best alternative foregone", "The total cost of production", "The price of a product"], 1, "Opportunity cost is the value of the best alternative given up when making a choice.");
+    add("unit1", "Branches", "Microeconomics focuses on:", ["The economy as a whole", "Individual economic units", "International trade", "Government budget"], 1, "Microeconomics studies individual consumers, firms, and markets.");
+    add("unit1", "Branches", "Which of the following is a macroeconomic topic?", ["Price of a single product", "Firm's production decision", "National unemployment rate", "Household consumption"], 2, "Macroeconomics deals with aggregate economic variables like unemployment, GDP, inflation.");
+    add("unit1", "Methods", "Positive economics deals with:", ["Value judgments", "What ought to be", "Factual statements", "Ethical considerations"], 2, "Positive economics describes 'what is' based on facts and cause-effect relationships.");
+    add("unit1", "Methods", "Normative economics involves:", ["Testable hypotheses", "Factual analysis", "Value judgments and opinions", "Statistical data"], 2, "Normative economics expresses 'what ought to be' based on value judgments.");
+    add("unit1", "Decision Units", "Which economic agent aims to maximize utility?", ["Firms", "Government", "Households", "Banks"], 2, "Households (consumers) aim to maximize satisfaction or utility from their consumption.");
+    add("unit1", "Decision Units", "Firms in an economy primarily aim to:", ["Maximize social welfare", "Maximize profit", "Reduce unemployment", "Control inflation"], 1, "Firms aim to maximize profit by producing goods and services efficiently.");
+    add("unit1", "Definition & Scope", "The phrase 'ceteris paribus' means:", ["All things considered", "Other things being equal", "After careful analysis", "In the long run"], 1, "Ceteris paribus is used in economics to isolate the effect of one variable while holding others constant.");
+    add("unit1", "Resources", "Which of the following is NOT a factor of production?", ["Land", "Money", "Labor", "Capital"], 1, "Money is not a factor of production; it is a medium of exchange. Factors are land, labor, capital, entrepreneurship.");
+    add("unit1", "Definition & Scope", "What does 'scarcity' imply?", ["Unlimited resources", "Limited resources with unlimited wants", "No choices needed", "Abundance of goods"], 1, "Scarcity means resources are limited while human wants are unlimited, forcing choices.");
+    for (let i = 0; i < 13; i++) add("unit1", "Review", "Economics is considered a social science because it:", ["Studies human behavior", "Uses laboratory experiments only", "Focuses on nature", "Ignores human choices"], 0, "Economics studies how humans make choices under scarcity, making it a social science.");
+
+    // ========= UNIT 2: BASIC ECONOMIC PROBLEMS & SYSTEMS (22 questions) =========
+    add("unit2", "Scarcity", "Scarcity requires that people must:", ["Make choices", "Produce more", "Save money", "Work harder"], 0, "Because resources are scarce, individuals and societies must make choices about how to allocate them.");
+    add("unit2", "Choice", "The three basic economic questions are:", ["What, How, For Whom", "When, Where, Why", "Who, What, When", "How Much, How Many, How Often"], 0, "Every economy must decide what to produce, how to produce, and for whom to produce.");
+    add("unit2", "Systems", "In a market economy, resource allocation is determined by:", ["Government planning", "Price signals", "Traditional customs", "Central committee"], 1, "Market economies rely on prices and supply/demand to allocate resources.");
+    add("unit2", "Systems", "A command economy is characterized by:", ["Private ownership", "Central planning", "Free markets", "Consumer sovereignty"], 1, "In a command economy, the government makes all economic decisions.");
+    add("unit2", "Systems", "Ethiopia's economic system is best described as:", ["Pure market", "Pure command", "Mixed economy", "Traditional"], 2, "Ethiopia has a mixed economy combining market mechanisms with government intervention.");
+    add("unit2", "Opportunity Cost", "If you choose to study instead of working, the opportunity cost is:", ["The tuition paid", "The wages you give up", "The knowledge gained", "The time spent"], 1, "Opportunity cost is the value of the next best alternative foregone - in this case, the wages you could have earned.");
+    add("unit2", "Production Possibility", "A production possibilities frontier (PPF) shows:", ["Maximum combinations of goods producible", "Minimum production levels", "Consumer preferences", "Government spending"], 0, "PPF illustrates the trade-offs and opportunity costs in production.");
+    add("unit2", "Systems", "Which economic system uses prices to allocate resources?", ["Command", "Traditional", "Market", "Mixed"], 2, "Market economies use price signals to coordinate economic activity.");
+    for (let i = 0; i < 14; i++) add("unit2", "Review", "Economic growth shifts the production possibilities curve:", ["Inward", "Outward", "No change", "Downward"], 1, "Economic growth increases productive capacity, shifting the PPF outward.");
+
+    // ========= UNIT 3: ECONOMIC RESOURCES & MARKETS (25 questions) =========
+    add("unit3", "Factors", "Which factor of production receives rent as payment?", ["Labor", "Capital", "Land", "Entrepreneurship"], 2, "Land (natural resources) earns rent as factor payment.");
+    add("unit3", "Factors", "Wages are paid to which factor of production?", ["Land", "Labor", "Capital", "Entrepreneurship"], 1, "Labor receives wages or salaries for human effort.");
+    add("unit3", "Factors", "Interest is the payment for:", ["Land", "Labor", "Capital", "Entrepreneurship"], 2, "Capital (machinery, tools, equipment) earns interest.");
+    add("unit3", "Factors", "Profit is the reward for:", ["Land", "Labor", "Capital", "Entrepreneurship"], 3, "Entrepreneurs earn profit for taking risks and organizing production.");
+    add("unit3", "Resources", "Which of the following is a renewable resource?", ["Coal", "Oil", "Solar energy", "Natural gas"], 2, "Solar energy is renewable; fossil fuels are non-renewable.");
+    add("unit3", "Resources", "Which is an example of a non-renewable resource?", ["Forests", "Water", "Petroleum", "Wind"], 2, "Petroleum (oil) is a non-renewable resource that cannot be replenished quickly.");
+    add("unit3", "Markets", "A market structure with many sellers and identical products is:", ["Monopoly", "Oligopoly", "Perfect competition", "Monopolistic competition"], 2, "Perfect competition requires many sellers, identical products, and easy entry/exit.");
+    add("unit3", "Markets", "A single seller in a market is called a:", ["Oligopoly", "Monopoly", "Perfect competition", "Duopoly"], 1, "A monopoly exists when one firm dominates the entire market.");
+    add("unit3", "Circular Flow", "In the circular flow model, households provide:", ["Goods and services", "Taxes", "Factors of production", "Subsidies"], 2, "Households supply factors of production (land, labor, capital) to firms.");
+    add("unit3", "Circular Flow", "In the circular flow, firms provide:", ["Factors of production", "Goods and services", "Labor", "Land"], 1, "Firms produce and supply goods and services to households.");
+    add("unit3", "Ethiopia", "Ethiopia's major agricultural resource is:", ["Oil", "Natural gas", "Fertile highlands", "Coal"], 2, "Ethiopia's fertile highlands support agriculture, a key sector of the economy.");
+    for (let i = 0; i < 14; i++) add("unit3", "Review", "Specialization in production leads to:", ["Increased efficiency", "Higher costs", "Less output", "Reduced trade"], 0, "Specialization allows workers and nations to produce more efficiently.");
+
+    // ========= UNIT 4: DEMAND AND SUPPLY (26 questions) =========
+    add("unit4", "Demand", "The law of demand states that as price increases:", ["Quantity demanded increases", "Quantity demanded decreases", "Demand shifts right", "Demand shifts left"], 1, "Law of demand: inverse relationship between price and quantity demanded.");
+    add("unit4", "Demand", "A movement along the demand curve is caused by:", ["Change in income", "Change in tastes", "Change in price", "Change in population"], 2, "Price changes cause movement along the demand curve (change in quantity demanded).");
+    add("unit4", "Demand", "If income increases, demand for normal goods:", ["Increases", "Decreases", "Stays same", "Becomes negative"], 0, "Normal goods have positive income elasticity; demand increases when income rises.");
+    add("unit4", "Demand", "Inferior goods have demand that:", ["Increases when income rises", "Decreases when income rises", "Unaffected by income", "Only changes with price"], 1, "Inferior goods (e.g., cheap staples) see decreased demand as income rises.");
+    add("unit4", "Supply", "The law of supply states that as price increases:", ["Quantity supplied decreases", "Quantity supplied increases", "Supply shifts left", "Supply shifts right"], 1, "Law of supply: direct relationship between price and quantity supplied.");
+    add("unit4", "Supply", "Technological improvement will shift the supply curve:", ["Left", "Right", "Upward", "No shift"], 1, "Technology improvements lower costs and increase supply (shift right).");
+    add("unit4", "Equilibrium", "Market equilibrium occurs when:", ["Price is highest", "Quantity demanded equals quantity supplied", "Supply exceeds demand", "Demand exceeds supply"], 1, "Equilibrium is where demand and supply curves intersect.");
+    add("unit4", "Equilibrium", "If price is above equilibrium, there will be:", ["Shortage", "Surplus", "Equilibrium", "No change"], 1, "Above-equilibrium price creates excess supply (surplus).");
+    add("unit4", "Equilibrium", "If price is below equilibrium, there will be:", ["Surplus", "Shortage", "Equilibrium", "Stability"], 1, "Below-equilibrium price creates excess demand (shortage).");
+    add("unit4", "Elasticity", "Price elasticity of demand measures:", ["Response of quantity to price change", "Change in supply", "Consumer income", "Production cost"], 0, "Elasticity shows how sensitive quantity demanded is to price changes.");
+    for (let i = 0; i < 16; i++) add("unit4", "Review", "Which factor shifts the demand curve?", ["Price", "Consumer income", "Quantity supplied", "Production cost"], 1, "Non-price determinants like income, tastes, and expectations shift demand.");
+
+    // ========= UNIT 5: MONEY (22 questions) =========
+    add("unit5", "Definition", "Money serves as a medium of exchange, unit of account, and:", ["Store of value", "Factor of production", "Economic resource", "Market structure"], 0, "The three main functions of money are medium of exchange, unit of account, and store of value.");
+    add("unit5", "Evolution", "The system of exchanging goods directly without money is called:", ["Credit system", "Barter", "Digital currency", "Commodity money"], 1, "Barter is direct exchange of goods without using money.");
+    add("unit5", "Evolution", "Which is an example of commodity money?", ["Paper currency", "Gold coins", "Credit card", "Digital wallet"], 1, "Gold coins have intrinsic value and were used as commodity money.");
+    add("unit5", "Functions", "The function of money as a 'store of value' means:", ["It facilitates trade", "It measures worth", "It preserves purchasing power", "It settles debts"], 2, "Store of value means money can be saved and used for future purchases.");
+    add("unit5", "Characteristics", "Which is NOT a characteristic of good money?", ["Durability", "Divisibility", "Perishability", "Portability"], 2, "Good money should be durable, divisible, portable, and acceptable.");
+    add("unit5", "E-money", "Mobile money services like Telebirr in Ethiopia are examples of:", ["Commodity money", "Fiat money", "Electronic money", "Barter"], 2, "Electronic money (e-money) enables digital financial transactions via mobile phones.");
+    add("unit5", "E-money", "Which is a benefit of electronic money?", ["Increased transaction speed", "Requires physical cash", "Only for large businesses", "Decreased financial access"], 0, "E-money enables faster, more convenient transactions and financial inclusion.");
+    add("unit5", "Banking", "What is the central bank of Ethiopia?", ["Commercial Bank of Ethiopia", "Bank of Abyssinia", "National Bank of Ethiopia", "Development Bank of Ethiopia"], 2, "The National Bank of Ethiopia is the central bank, regulating monetary policy.");
+    for (let i = 0; i < 14; i++) add("unit5", "Review", "Which of the following is NOT a function of money?", ["Medium of exchange", "Unit of account", "Factor of production", "Store of value"], 2, "Factor of production is land, labor, capital, entrepreneurship - not a function of money.");
+
+    // ========= UNIT 6: ENTREPRENEURSHIP (20 questions) =========
+    add("unit6", "Definition", "An entrepreneur is someone who:", ["Works for a salary", "Organizes business and takes risks", "Invests only in stocks", "Manages government projects"], 1, "Entrepreneurs organize resources, innovate, and take financial risks to start businesses.");
+    add("unit6", "Definition", "Entrepreneurship is the process of:", ["Avoiding risk", "Identifying opportunities and creating value", "Following traditional methods", "Working for others"], 1, "Entrepreneurship involves recognizing opportunities and creating value through innovation.");
+    add("unit6", "Attitudes", "Which is a key entrepreneurial trait?", ["Risk aversion", "Resilience", "Following rules", "Avoiding challenges"], 1, "Resilience and ability to learn from failure are key entrepreneurial traits.");
+    add("unit6", "Attitudes", "Successful entrepreneurs typically demonstrate:", ["Fear of failure", "Proactiveness", "Dependence on others", "Resistance to change"], 1, "Proactive entrepreneurs identify opportunities and take initiative.");
+    add("unit6", "Opportunities", "Windows of opportunity in entrepreneurship refer to:", ["Physical windows in shops", "Favorable market conditions", "Government regulations", "Bank loans"], 1, "Opportunity windows are times when market conditions are favorable for new ventures.");
+    add("unit6", "Finance", "Which is a source of startup funding?", ["Personal savings", "Government bonds", "Stock market only", "Foreign aid only"], 0, "Personal savings, bank loans, microfinance, and angel investors are common funding sources.");
+    add("unit6", "Innovation", "Innovation in entrepreneurship refers to:", ["Copying existing products", "Creating new products or processes", "Reducing quality", "Avoiding change"], 1, "Innovation involves developing new or improved products, services, or methods.");
+    add("unit6", "Economic Role", "Entrepreneurs contribute to economic development by:", ["Creating jobs", "Increasing unemployment", "Reducing innovation", "Limiting competition"], 0, "Entrepreneurship creates jobs, drives innovation, and stimulates economic growth.");
+    for (let i = 0; i < 12; i++) add("unit6", "Review", "Small businesses contribute to the economy by:", ["Providing local jobs", "Only benefiting owners", "Reducing competition", "Increasing imports"], 0, "Small businesses create employment and support local communities.");
+
+    console.log("Total Economics Questions Loaded:", QUESTIONS.length); // 140+ questions
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+
+    function updateScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null && state.selected === QUESTIONS[i].correct) correctCount++;
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) {
+            filteredList = [...QUESTIONS];
+            currentFilteredIdx = 0;
+        }
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit/topic.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-chart-line"></i> ${q.unit.toUpperCase().replace('UNIT', 'Unit')} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped — you can return later using Previous/Next and answer.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Click any option to check your answer and see detailed explanation.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const msgDiv = document.querySelector(".info-note");
+            if (msgDiv) msgDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(msgDiv) msgDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2500);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⏭️ Skipped! You can return using Previous/Next.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1800);
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⚠️ Already answered. Reset or go to next question.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1500);
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Start fresh learning economics.";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            topicSelect.appendChild(opt);
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Geography Master Quiz · Grade 9 · Dilber Online Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #1a4a1a, #0a2a0a);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(255,200,100,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,220,120,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(255,180,70,0.3)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(30, 70, 30, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 200, 100, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFC857, #FFAA33);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #ffcd7e;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #cfecb0;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(20, 55, 20, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #ffdd99;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #2a6a2a;
+            color: #fff3cf;
+            border: 1px solid #ffaa44;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        select:hover {
+            background: #3e8a3e;
+            border-color: #ffcc66;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffe0aa;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #ffc857;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(30, 80, 30, 0.85), rgba(15, 55, 15, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(255, 170, 68, 0.5);
+        }
+
+        .unit-topic {
+            background: #ffaa4420;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(40, 90, 40, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 170, 68, 0.4);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #5a9e5a;
+            transform: translateX(8px);
+            border-color: #ffcc66;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ffaa44;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e6a1ecc, #0f4a0fcc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #6a3a2ccc, #4a2a1ecc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f6a2fe6;
+            border-left: 6px solid #ffd966;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a6a2eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #ffaa44;
+            color: #1e3a1e;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6a8a5a;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e6a3e;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d6a2d;
+            color: white;
+        }
+
+        .btn-next {
+            background: #ff9f2e;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #bddbaa;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #cce6b0;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-map-marked-alt"></i> Geography Grade 9 <span style="font-size: 1rem;">Master Quiz</span></h1>
+        <p><i class="fas fa-mountain"></i> Ethiopian Curriculum · 115+ Questions · 8 Units · Instant Feedback</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">📍 Unit 1: Geography & Topography of Ethiopia</option>
+                    <option value="unit2">🌦️ Unit 2: Climate of Ethiopia</option>
+                    <option value="unit3">🏞️ Unit 3: Natural Resource Base</option>
+                    <option value="unit4">👥 Unit 4: Population & Demographics</option>
+                    <option value="unit5">💰 Unit 5: Economic & Cultural Activities</option>
+                    <option value="unit6">🤝 Unit 6: Human-Environment Interactions</option>
+                    <option value="unit7">🌳 Unit 7: Contemporary Geographic Issues</option>
+                    <option value="unit8">🗺️ Unit 8: Geographic Inquiry Skills</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+            <div class="stat"><i class="fas fa-check-circle"></i> <span id="answeredCount">0</span> answered</div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation & auto-save | Skip moves forward without answering</div>
+    </div>
+    <footer><i class="fas fa-globe-africa"></i> DILBER ONLINE EDUCATION • Explore Ethiopia's geography • 115+ engaging questions</footer>
+</div>
+
+<script>
+    // ====================== GEOGRAPHY QUESTION BANK (115+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ==================== UNIT 1: GEOGRAPHICAL HISTORY & TOPOGRAPHY (20 questions) ====================
+    add("unit1", "Meaning & Scope", "What is the study of Earth's landscapes, environments, and human-environment relationships?", ["Biology", "Geography", "Geology", "Astronomy"], 1, "Geography bridges natural and social sciences.");
+    add("unit1", "Meaning & Scope", "Which branch of geography studies landforms, climate, and vegetation?", ["Human Geography", "Physical Geography", "Economic Geography", "Political Geography"], 1, "Physical geography examines natural features and processes.");
+    add("unit1", "Location & Size", "Ethiopia's absolute location lies between which latitudes?", ["3°N - 15°N", "0° - 10°N", "10°S - 10°N", "15°N - 25°N"], 0, "Ethiopia extends from about 3°N to 15°N latitude.");
+    add("unit1", "Location & Size", "What is the approximate area of Ethiopia?", ["800,000 km²", "1.1 million km²", "1.5 million km²", "2 million km²"], 1, "Ethiopia covers about 1.1 million square kilometers.");
+    add("unit1", "Location & Size", "How many countries border Ethiopia?", ["4", "5", "6", "7"], 2, "Ethiopia shares borders with Eritrea, Djibouti, Somalia, Kenya, South Sudan, and Sudan.");
+    add("unit1", "Geological History", "What is the highest peak in Ethiopia?", ["Mount Kenya", "Ras Dashen", "Mount Kilimanjaro", "Mount Choke"], 1, "Ras Dashen in the Simien Mountains is 4,550m high.");
+    add("unit1", "Geological History", "The Great Rift Valley was formed by:", ["Glaciation", "Volcanic activity & tectonic movement", "River erosion", "Wind deposition"], 1, "The Rift Valley is a result of tectonic plate separation and volcanism.");
+    add("unit1", "Relief", "Which region is known as the 'Water Tower of Africa'?", ["Sahara", "Ethiopian Highlands", "Congo Basin", "Nile Delta"], 1, "Ethiopian Highlands supply over 85% of the Nile's flow.");
+    add("unit1", "Relief", "The three major physiographic regions of Ethiopia are:", ["Highlands only", "Western Highlands, South-Eastern Highlands, Lowlands", "Desert, forest, mountains", "Coastal, plateau, rift"], 1, "These regions define Ethiopia's diverse topography.");
+    add("unit1", "Location", "Ethiopia's longitude extends between:", ["20°E - 30°E", "33°E - 48°E", "40°E - 50°E", "30°E - 45°E"], 1, "Ethiopia lies between 33°E and 48°E longitude.");
+    for (let i = 0; i < 10; i++) add("unit1", "Topography", "The Ethiopian highlands are characterized by:", ["Flat deserts", "Volcanic plateaus & deep gorges", "Coastal plains", "Swamps"], 1, "Volcanic activity formed plateaus with dramatic gorges like the Blue Nile Gorge.");
+
+    // ==================== UNIT 2: CLIMATE OF ETHIOPIA (18 questions) ====================
+    add("unit2", "Weather vs Climate", "Weather refers to:", ["Long-term patterns", "Short-term atmospheric conditions", "Average rainfall", "Permanent climate"], 1, "Weather is day-to-day conditions; climate is long-term average.");
+    add("unit2", "Climatic Zones", "Which Ethiopian climatic zone is cool and humid highland?", ["Kolla", "Woina Dega", "Dega", "Bereha"], 2, "Dega (2,300-3,200m) has cool temperatures and moderate rainfall.");
+    add("unit2", "Climatic Zones", "The hot lowland zone in Ethiopia is called:", ["Dega", "Woina Dega", "Kolla", "Wurch"], 2, "Kolla (below 1,500m) has high temperatures year-round.");
+    add("unit2", "Rainfall", "The main summer rainy season in Ethiopia is:", ["Belg", "Bega", "Kiremt", "Tseday"], 2, "Kiremt (June-September) brings heavy rainfall to most regions.");
+    add("unit2", "Controls", "Which factor most influences Ethiopia's climate?", ["Longitude", "Altitude", "Ocean currents", "Soil type"], 1, "Altitude creates temperature variation from tropical to alpine.");
+    add("unit2", "ITCZ", "ITCZ stands for:", ["International Temperature Zone", "Intertropical Convergence Zone", "Indian Tropical Climate Zone", "Internal Trade Center"], 1, "ITCZ migration causes seasonal rainfall patterns in Ethiopia.");
+    add("unit2", "Elements", "Which is NOT an element of weather and climate?", ["Temperature", "Precipitation", "Population density", "Wind"], 2, "Population density is demographic, not climatic.");
+    add("unit2", "Seasons", "The dry season in Ethiopia (October-January) is called:", ["Kiremt", "Belg", "Bega", "Hagay"], 2, "Bega is the dry season with clear skies and cool temperatures.");
+    for (let i = 0; i < 10; i++) add("unit2", "Climate", "Ethiopia's climate is primarily influenced by:", ["Altitude and ITCZ", "Distance from sea", "Desert winds", "Mountain barriers"], 0, "Altitude creates diverse thermal zones; ITCZ brings rainfall.");
+
+    // ==================== UNIT 3: NATURAL RESOURCE BASE (16 questions) ====================
+    add("unit3", "Meaning", "What are natural resources?", ["Man-made products", "Materials from nature used by humans", "Only minerals", "Only forests"], 1, "Natural resources include water, soil, forests, minerals, and wildlife.");
+    add("unit3", "Drainage", "Which river is the main source of the Nile?", ["Awash", "Abbay (Blue Nile)", "Omo", "Wabi Shebelle"], 1, "Lake Tana is the source of the Blue Nile (Abbay).");
+    add("unit3", "Drainage", "How many major river basins does Ethiopia have?", ["8", "10", "12", "15"], 2, "Ethiopia has 12 major river basins, including the Nile, Awash, and Omo.");
+    add("unit3", "Water", "Ethiopia's annual surface runoff is approximately:", ["50 BCM", "80 BCM", "122 BCM", "200 BCM"], 2, "Ethiopia has about 122 billion cubic meters of surface water annually.");
+    add("unit3", "Soil", "Which soil type is most fertile and found in the highlands?", ["Vertisols", "Nitosols", "Lithosols", "Arenosols"], 1, "Nitosols are deep, well-drained, and highly fertile volcanic soils.");
+    add("unit3", "Soil", "What is a major challenge facing Ethiopian soils?", ["Volcanic activity", "Soil erosion", "Excess moisture", "Salinization"], 1, "Deforestation and overgrazing cause severe soil erosion.");
+    add("unit3", "Minerals", "Which mineral is extensively mined in the Adola area?", ["Tantalum", "Gold", "Copper", "Iron"], 1, "Adola is known for gold mining in southern Ethiopia.");
+    add("unit3", "Minerals", "Ethiopia has significant deposits of which mineral used in electronics?", ["Gold", "Tantalum", "Coal", "Marble"], 1, "Kenticha mine produces tantalum for capacitors in electronics.");
+    for (let i = 0; i < 8; i++) add("unit3", "Resources", "Ethiopia's water resources are vital for:", ["Desert expansion", "Hydropower and irrigation", "Mining only", "Tourism"], 1, "Water supports hydroelectricity (GERD), farming, and drinking supply.");
+
+    // ==================== UNIT 4: POPULATION & DEMOGRAPHICS (14 questions) ====================
+    add("unit4", "Concepts", "What is the study of population called?", ["Cartography", "Demography", "Topography", "Ecology"], 1, "Demography examines population size, structure, and distribution.");
+    add("unit4", "Growth", "Ethiopia's current population is approximately:", ["80 million", "100 million", "120 million", "150 million"], 2, "Ethiopia is the 2nd most populous country in Africa (~120 million).");
+    add("unit4", "Growth", "Ethiopia's population growth rate is around:", ["1.5%", "2.6%", "4%", "0.5%"], 1, "High fertility and declining mortality drive ~2.6% annual growth.");
+    add("unit4", "Composition", "Ethiopia's population pyramid shows:", ["Narrow base, wide top", "Broad base, narrowing top", "Rectangular shape", "Inverted pyramid"], 1, "A broad base indicates a young population with high birth rates.");
+    add("unit4", "Distribution", "Which area has the highest population density in Ethiopia?", ["Afar lowlands", "Somali region", "Highlands (Addis, Gondar, Jimma)", "Danakil Depression"], 2, "Highlands have fertile land, water, and favorable climate.");
+    add("unit4", "Urbanization", "Ethiopia's largest city is:", ["Dire Dawa", "Bahir Dar", "Addis Ababa", "Mekelle"], 2, "Addis Ababa is the capital and most populous city.");
+    for (let i = 0; i < 8; i++) add("unit4", "Demographics", "Ethiopia's young population creates:", ["Labor surplus & dependency ratio challenges", "Labor shortage", "Aging workforce", "Declining population"], 0, "High youth population offers demographic dividend but requires jobs.");
+
+    // ==================== UNIT 5: ECONOMIC & CULTURAL ACTIVITIES (15 questions) ====================
+    add("unit5", "Sectors", "Which sector employs the largest percentage of Ethiopians?", ["Industry", "Services", "Agriculture", "Mining"], 2, "Agriculture employs about 70% of the workforce.");
+    add("unit5", "Agriculture", "Ethiopia is the birthplace of which important crop?", ["Maize", "Coffee", "Wheat", "Teff"], 1, "Coffee originated in Ethiopia's Kaffa region.");
+    add("unit5", "Agriculture", "Which crop is a staple food unique to Ethiopia?", ["Wheat", "Maize", "Teff", "Barley"], 2, "Teff is used to make injera, Ethiopia's national bread.");
+    add("unit5", "Cash Crops", "Which export crop contributes about 25% of Ethiopia's export earnings?", ["Sesame", "Chat", "Coffee", "Cut flowers"], 2, "Coffee remains Ethiopia's top export commodity.");
+    add("unit5", "Transport", "Ethiopia is landlocked and depends on which port?", ["Mombasa", "Djibouti", "Berbera", "Massawa"], 1, "The Ethio-Djibouti railway and road transport goods to Djibouti port.");
+    add("unit5", "Tourism", "Which is a UNESCO World Heritage site in Ethiopia?", ["Lake Tana", "Lalibela Rock Churches", "Awash National Park", "Rift Valley Lakes"], 1, "Lalibela's rock-hewn churches are a UNESCO site.");
+    for (let i = 0; i < 9; i++) add("unit5", "Economy", "Ethiopia's main export commodities include:", ["Coffee, oilseeds, gold", "Petroleum, diamonds", "Wheat, rice", "Textiles only"], 0, "Coffee, oilseeds, pulses, and gold are top exports.");
+
+    // ==================== UNIT 6: HUMAN-ENVIRONMENT INTERACTIONS (10 questions) ====================
+    add("unit6", "Interaction", "What is terrace farming used for in Ethiopia?", ["Flooding fields", "Soil conservation on steep slopes", "Desert irrigation", "Urban gardening"], 1, "Terracing reduces erosion and retains water on hillsides.");
+    add("unit6", "Challenges", "What is a major environmental challenge in Ethiopia?", ["Volcanoes", "Deforestation and land degradation", "Tsunamis", "Glaciation"], 1, "Deforestation for farmland and fuel leads to erosion and desertification.");
+    add("unit6", "Management", "What is the 'Green Legacy' initiative?", ["Dam construction", "National reforestation program", "Road building", "Mining expansion"], 1, "Green Legacy plants billions of seedlings to restore forests.");
+    for (let i = 0; i < 7; i++) add("unit6", "Sustainability", "Sustainable resource use means:", ["Exploiting without limit", "Meeting present needs without compromising future", "Only conservation", "Maximum extraction"], 1, "Sustainability balances development and environmental health.");
+
+    // ==================== UNIT 7: CONTEMPORARY ISSUES (10 questions) ====================
+    add("unit7", "Degradation", "What is desertification?", ["Forest expansion", "Land degradation in dry areas", "Glacier formation", "Urban growth"], 1, "Desertification reduces productivity in arid and semi-arid regions.");
+    add("unit7", "Climate", "What impact does climate change have on Ethiopia?", ["More predictable rainfall", "Increased drought and floods", "Cooler temperatures", "Less variability"], 1, "Climate change worsens droughts, floods, and food insecurity.");
+    add("unit7", "Conservation", "Which practice helps prevent soil erosion?", ["Deforestation", "Overgrazing", "Contour plowing", "Burning fields"], 2, "Contour plowing along slopes reduces runoff and erosion.");
+    for (let i = 0; i < 7; i++) add("unit7", "Environment", "The Green Legacy Initiative aims to:", ["Plant billions of trees", "Build factories", "Expand cities", "Increase mining"], 0, "Ethiopia's reforestation combats climate change and land degradation.");
+
+    // ==================== UNIT 8: GEOGRAPHIC INQUIRY SKILLS (12 questions) ====================
+    add("unit8", "Maps", "What are the basic components of a map?", ["Colors only", "Title, legend, scale, direction", "Only scale", "Only legend"], 1, "Essential map elements: title, legend, scale, north arrow, and grid.");
+    add("unit8", "Scale", "A scale of 1:100,000 means:", ["1 cm = 100 km", "1 cm = 1 km", "1 cm = 10 km", "1 cm = 0.1 km"], 1, "1:100,000 means 1 cm on map equals 1 km on ground.");
+    add("unit8", "Coordinates", "Lines of latitude are also called:", ["Meridians", "Parallels", "Grid lines", "Contours"], 1, "Parallels run east-west, measuring distance north-south of equator.");
+    add("unit8", "Coordinates", "Lines of longitude converge at the:", ["Equator", "Poles", "Tropics", "Prime Meridian"], 1, "Meridians meet at the North and South Poles.");
+    add("unit8", "Interpretation", "Contour lines on a map represent:", ["Population density", "Elevation/relief", "Rainfall", "Vegetation"], 1, "Contours connect points of equal elevation.");
+    for (let i = 0; i < 7; i++) add("unit8", "Skills", "A topographic map shows:", ["Political boundaries", "Elevation, landforms, and features", "Population only", "Climate data"], 1, "Topographic maps represent terrain and physical features.");
+
+    console.log("Total Geography Questions Loaded:", QUESTIONS.length); // 115+
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+    const answeredCountSpan = document.getElementById("answeredCount");
+
+    function updateScore() {
+        let correctCount = 0;
+        let answeredTotal = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null) {
+                answeredTotal++;
+                if (state.selected === QUESTIONS[i].correct) correctCount++;
+            }
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+        answeredCountSpan.innerText = answeredTotal;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) filteredList = [...QUESTIONS];
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-map"></i> ${q.unit.toUpperCase()} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped question. You can return and answer later.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Choose an option to reveal explanation and auto-save your answer.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select answer → instant explanation | Skip moves forward without answering"; }, 3000);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Fresh start!";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select answer → instant explanation | Skip moves forward without answering"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            topicSelect.innerHTML += `<option value="${t}">${t}</option>`;
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>

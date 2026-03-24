@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>grade 9 course · subject benefits</title>
+   <link rel="shortcut icon" href="Image/y.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+  <style>
+    /* Minimal reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f4f8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Simple buttons */
+    button {
+      border-radius: 8px;
+      border: none;
+      padding: 8px 16px;
+      background: #4361ee;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #3046bf;
+    }
+
+    /* Subject cards */
+    .subject-container {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      width: 320px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .subject-container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .subject-title {
+      color: #1e293b;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-decoration: underline;
+      text-decoration-color: #4361ee;
+      text-underline-offset: 4px;
+    }
+
+    /* Lists */
+    ul {
+      list-style: none;
+    }
+
+    li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e9ecef;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    /* Fixed select subject button */
+    #floating-subject-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      background: #4361ee;
+      box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Main content */
+    main {
+      padding: 80px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e293b;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 40px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    footer a {
+      color: #90caf9;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Telegram icon styling */
+    .telegram-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin-left: 8px;
+      vertical-align: middle;
+      border: 2px solid white;
+      object-fit: cover;
+    }
+
+    /* Back button */
+    .back-btn {
+      background: #2e7d32;
+      margin-top: 16px;
+      padding: 10px 24px;
+      font-size: 1rem;
+    }
+
+    .back-btn:hover {
+      background: #1b5e20;
+    }
+
+    /* Subject menu overlay */
+    .subject-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .subject-menu {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 350px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .subject-menu h3 {
+      color: #1e293b;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      border-bottom: 2px solid #4361ee;
+      padding-bottom: 10px;
+    }
+
+    .subject-menu button {
+      width: 100%;
+      margin: 8px 0;
+      text-align: left;
+      padding: 12px 16px;
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .subject-menu button:hover {
+      background: #4361ee;
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .close-menu-btn {
+      background: #ef4444 !important;
+      color: white !important;
+      text-align: center !important;
+      margin-top: 15px !important;
+    }
+
+    .close-menu-btn:hover {
+      background: #dc2626 !important;
+    }
+
+    /* Pre element spacing */
+    pre {
+      height: 20px;
+    }
+
+    /* Image in first card */
+    .subject-container img {
+      width: 100%;
+      max-width: 180px;
+      margin: 10px auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Powered by text */
+    .powered {
+      margin-top: 20px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .subject-container {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      #floating-subject-btn {
+        top: 10px;
+        right: 10px;
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+
+      main {
+        padding: 70px 10px 20px;
+      }
+
+      .subject-title {
+        font-size: 1.1rem;
+      }
+
+      li {
+        font-size: 0.9rem;
+      }
+
+      .subject-menu {
+        width: 95%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body onload="
+  document.getElementById('mainContent').style.display='flex';
+  document.getElementById('footer').style.display='block';
+  document.getElementById('subjectOverlay').style.display='none';
+  document.getElementById('floating-subject-btn').style.display='block';
+" onkeydown="if(event.key === 'Escape' && document.getElementById('subjectOverlay').style.display === 'flex') { 
+  document.getElementById('subjectOverlay').style.display='none';
+  document.getElementById('mainContent').style.display='flex';
+  document.getElementById('footer').style.display='block';
+  document.getElementById('floating-subject-btn').style.display='block';
+}">
+
+  <!-- floating button: SELECT SUBJECT -->
+  <button id="floating-subject-btn" onclick="
+    document.getElementById('mainContent').style.display='none';
+    document.getElementById('footer').style.display='none';
+    document.getElementById('subjectOverlay').style.display='flex';
+    this.style.display='none';
+  ">📚 Select Subject</button>
+
+  <!-- subject overlay menu -->
+  <div id="subjectOverlay" class="subject-overlay" onclick="
+    if(event.target === this) {
+      document.getElementById('subjectOverlay').style.display='none';
+      document.getElementById('mainContent').style.display='flex';
+      document.getElementById('footer').style.display='block';
+      document.getElementById('floating-subject-btn').style.display='block';
+    }
+  ">
+    <div class="subject-menu">
+      <h3>📖 Grade 9 Subjects</h3>
+      <a href="Grade 9/9 English.html"><button>🇬🇧 English</button></a>
+      <a href="Grade 9/9 maths.html"><button>🧮 Maths</button></a>
+      <a href="Grade 9/9 biology.html"><button>Biology</button></a>
+      <a href="Grade 9/9 physics.html"><button>⚡ Physics</button></a>
+      <a href="Grade 9/9 chemistry.html"><button>🧪 Chemistry</button></a>
+      <a href="Grade 9/9 ICT.html"><button>💻 ICT</button></a>
+      <a href="Grade 9/9 history.html"><button>📜 History</button></a>
+      <a href="Grade 9/9 economics.html"><button>📊 Economics</button></a>
+      <a href="Grade 9/9 giograpy.html"><button>🌍 Geography</button></a>
+      <a href="Grade 9/9 Civis.html"><button>👥 Citizenship</button></a> 
+      <button class="close-menu-btn" onclick="
+        document.getElementById('subjectOverlay').style.display='none';
+        document.getElementById('mainContent').style.display='flex';
+        document.getElementById('footer').style.display='block';
+        document.getElementById('floating-subject-btn').style.display='block';
+      ">✕ Close Menu</button>
+    </div>
+  </div>
+
+  <!-- main content area: all subject cards -->
+  <main id="mainContent">
+    <pre></pre> <!-- spacer -->
+
+    <!-- card 1 – English -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓵ Use Of English Subject</div></h2>
+     <ul>
+        <li>improves communication skills</li>
+        <li>Helps students understand global information</li>
+        <li>important for higher education</li>
+        <li>Needed for job applications</li>
+        <li>used in technology and science fields</li>
+        <li>supports writing skills</li>
+      </ul>
+    </div>
+
+    <!-- card 2 – Maths -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓶ Use Of Maths Subject</div></h2>
+      <ul>
+        <li>develops logical thinking</li>
+        <li>used in science and technology</li>
+        <li>helps in problem solving</li>
+        <li>used in daily life</li>
+        <li>needed for engineering</li>
+        <li>helps in data analysis</li>
+      </ul>
+    </div>
+
+    <!-- card 3 – GEOGRAPHY -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓷ Use Of GEOGRAPHY Subject</div></h2>
+      <ul>
+        <li>teaches about living things</li>
+        <li>helps understand the human body</li>
+        <li>important for medicine</li>
+        <li>helps in agriculture</li>
+        <li>explains diseases</li>
+        <li>teaches genetics</li>
+      </ul>
+    </div>
+
+    <!-- card 4 – Physics -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓸ Use Of Physics Subject</div></h2>
+      <ul>
+        <li>explain natural laws</li>
+        <li>using in engineering</li>
+        <li>important for electricity</li>
+        <li>helps understand motion</li>
+        <li>needed in technology</li>
+        <li>helps improve machines</li>
+      </ul>
+    </div>
+
+    <!-- card 5 – Chemistry -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓹ Use Of Chemistry Subject</div></h2>
+      <ul>
+        <li>studies matter and reaction</li>
+        <li>important for medicine</li>
+        <li>used in agriculture</li>
+        <li>helps in food processing</li>
+        <li>used in cleaning products</li>
+        <li>helps create new materials</li>
+      </ul>
+    </div>
+
+    <!-- card 6 – ICT -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓺ Use Of ICT Subject</div></h2>
+      <ul>
+        <li>improves computer skills</li>
+        <li>needed for modern jobs</li>
+        <li>supports online learning</li>
+        <li>improves typing skills</li>
+        <li>supports technology innovation</li>
+        <li>helps in data management</li>
+      </ul>
+    </div>
+
+    <!-- card 7 – History -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓻ Use Of History Subject</div></h2>
+      <ul>
+        <li>teaches past events</li>
+        <li>build national identity</li>
+        <li>supports critical thinking</li>
+        <li>helps understand politics</li>
+        <li>important for social science</li>
+      </ul>
+    </div>
+
+    <!-- card 8 – Economics -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓼ Use Of Economics Subject</div></h2>
+      <ul>
+        <li>teaches money management</li>
+        <li>helps understand markets</li>
+        <li>supports business decisions</li>
+        <li>used in banking</li>
+        <li>used in international trade</li>
+      </ul>
+    </div>
+
+    <!-- card 9 – Geography -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓽ Use Of Geography Subject</div></h2>
+      <ul>
+        <li>teaches land and environment</li>
+        <li>helps understand climate</li>
+        <li>important for agriculture</li>
+        <li>helps understand population</li>
+        <li>used in map reading</li>
+      </ul>
+    </div>
+
+    <!-- card 10 – Citizenship -->
+    <div class="subject-container">
+      <h2><div class="subject-title">➓ Use Of Citizenship Subject</div></h2>
+      <ul>
+        <li>teaches rights and responsibility</li>
+        <li>build good behavior</li>
+        <li>encourages peace</li>
+        <li>supports democracy</li>
+        <li>encourages respect</li>
+        <li>build moral values</li>
+      </ul>
+    </div>
+
+    <!-- card 11 – HPE -->
+    <div class="subject-container">
+      <h2><div class="subject-title">⓫ Use Of HPE Subject</div></h2>
+      <ul>
+        <li>improves body fitness</li>
+        <li>supports mental health</li>
+        <li>teaches hygiene</li>
+        <li>reduces stress</li>
+        <li>teaches first aid</li>
+      </ul>
+    </div>
+
+    <!-- back button -->
+    <a href="Curses.html"><button class="back-btn">← back</button></a>
+  </main>
+
+  <!-- footer -->
+  <footer id="footer">
+    <div>contact</div>
+    <div style="margin: 10px 0;">
+      Telegram: 
+      <a href="https://t.me/DilBerGeneralSecondarySchool">
+        <img class="telegram-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIQ8oLK_mpR-x7uIlH79pCgTgKtVfqqNqWnQ&s'; this.onerror=null;">
+      </a>
+    </div>
+    <div>phone number: ☎️ 0111-56-89-17</div>
+    <p class="powered">powered by leul breneh</p>
+  </footer>
+
+</body>
+</html>

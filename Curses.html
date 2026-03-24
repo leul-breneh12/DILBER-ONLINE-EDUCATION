@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Dil Ber Courses - Online Education</title>
+   <link rel="shortcut icon" href="Image/f.jpg" type="img" style="border: solid 0.0000000001px transparent; border-radius: 100%;">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #6ee822;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 100%;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .z {
+      background: linear-gradient(135deg, #ffd700, #ffb347);
+      border: 2px solid #333;
+      border-radius: 25px;
+      padding: 12px 24px;
+      font-size: clamp(14px, 3vw, 16px);
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      min-width: 100px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .z:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      background: linear-gradient(135deg, #ffb347, #ffd700);
+      border-color: #000;
+    }
+
+    .z:active {
+      transform: translateY(0);
+    }
+
+    /* Dropdown Containers */
+    #a, #b {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    #a.show, #b.show {
+      display: flex;
+    }
+
+    #d {
+      background: linear-gradient(135deg, #ff6b6b, #c92a2a);
+      color: white;
+      border: 2px solid white;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    h3 {
+      color: #1a3b2e;
+      font-size: clamp(20px, 5vw, 28px);
+      margin: 30px 0 20px;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+      border-bottom: 3px solid #1a3b2e;
+      padding-bottom: 10px;
+    }
+
+    u {
+      text-decoration-color: #ff6b6b;
+      text-underline-offset: 8px;
+    }
+
+    /* List Styles */
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+      padding: 0 10px;
+    }
+
+    li {
+      list-style-type: none;
+      background: rgba(255,255,255,0.3);
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: clamp(14px, 3vw, 16px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border-left: 5px solid #1a3b2e;
+      backdrop-filter: blur(5px);
+      counter-increment: item;
+      display: flex;
+      align-items: center;
+    }
+
+    li::before {
+      content: counter(item) ".";
+      font-weight: bold;
+      color: #1a3b2e;
+      margin-right: 15px;
+      font-size: 1.2em;
+      min-width: 30px;
+    }
+
+    li:hover {
+      transform: translateX(10px);
+      background: rgba(255,255,255,0.5);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Video Styles */
+    video {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      margin: 20px auto;
+      display: block;
+      background: #000;
+      border: 3px solid #1a3b2e;
+    }
+
+    /* Footer Styles */
+    footer {
+      background: linear-gradient(135deg, #cd5c5c, #8b3a3a);
+      color: white;
+      padding: 40px 20px 20px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      transition: transform 0.3s ease;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 25px;
+      border-radius: 50px;
+    }
+
+    .contact-info a:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.2);
+    }
+
+    #z {
+      border: 3px solid white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s ease;
+      object-fit: cover;
+    }
+
+    #z:hover {
+      transform: rotate(360deg);
+    }
+
+    #y {
+      background-color: CadetBlue;
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      margin: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #y:hover {
+      transform: scale(1.1);
+      background-color: #5f9ea0;
+    }
+
+    .phone-number {
+      font-size: clamp(16px, 4vw, 20px);
+      background: rgba(255,255,255,0.15);
+      padding: 12px 30px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    #m {
+      background: linear-gradient(45deg, #000, #1a3b2e);
+      color: #ffd700;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: clamp(14px, 3vw, 18px);
+      letter-spacing: 2px;
+      margin-top: 30px;
+      border: 2px solid #ffd700;
+      text-transform: uppercase;
+    }
+
+    /* Spacing */
+    pre {
+      display: none;
+    }
+
+    .spacer {
+      height: 20px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 10px;
+      }
+
+      nav {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .z {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+
+      #a, #b {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      ul {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      li {
+        padding: 12px 15px;
+        font-size: 14px;
+      }
+
+      li::before {
+        font-size: 1em;
+        min-width: 25px;
+      }
+
+      video {
+        max-width: 100%;
+        margin: 15px auto;
+      }
+
+      .contact-info a {
+        width: 90%;
+        justify-content: center;
+      }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 480px) {
+      .z {
+        padding: 10px 16px;
+        font-size: 13px;
+        min-width: auto;
+      }
+
+      h3 {
+        font-size: 20px;
+        margin: 20px 0 15px;
+      }
+
+      li {
+        padding: 10px 12px;
+      }
+
+      .phone-number {
+        font-size: 14px;
+        padding: 8px 20px;
+      }
+
+      #m {
+        font-size: 12px;
+        padding: 10px;
+      }
+    }
+
+    /* Touch-friendly improvements */
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* Animation for dropdowns */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #a.show, #b.show {
+      animation: slideDown 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav id="c">
+      <a href="grade 9.html"><button class="z">Grade 9</button></a>
+      <a href="grade 10  .html"><button class="z">Grade 10</button></a>
+      <button class="z" onclick="showGrade11()">Grade 11</button>
+      <button class="z" onclick="showGrade12()">Grade 12</button>
+    </nav>
+    
+    <div id="a">
+      <a href="grade 11 natural.html"><button class="z">Natural Science</button></a>
+      <a href="grade 11 social.html"><button class="z">Social Science</button></a>
+    </div>
+    
+    <div id="b">
+      <a href="grade 12 social.html"><button class="z">Social Science</button></a>
+      <a href="grade 12 natural.html"><button class="z">Natural Science</button></a>
+    </div>
+    
+    <button class="z" id="d" onclick="goBack()">← Back to Grades</button>
+  </header>
+
+  <main>
+    <h3><u>How to Study 📖📔?</u></h3>
+    <ul>
+      <li>Make a Fixed Study Time</li>
+      <li>Use the 45–10 Study Rule</li>
+      <li>Study Early Morning for Hard Subjects</li>
+      <li>Revise at Night</li>
+      <li>Take Notes in Your Own Words</li>
+      <li>Practice Past Questions</li>
+      <li>Remove Distractions</li>
+      <li>Teach Others</li>
+      <li>Study One Subject per Hour</li>
+      <li>Review Every Weekend</li>
+    </ul>
+
+    <video src="Video/how to study.mp4" controls poster="https://via.placeholder.com/600x340/6ee822/1a3b2e?text=How+to+Study+Video">
+      Your browser does not support the video tag.
+    </video>
+
+    <h3><u>How to Ace a Test 💯?</u></h3>
+    <ul>
+      <li>Read all questions first</li> 
+      <li>Start with easy questions</li>
+      <li>Manage your time wisely</li>
+      <li>Don't spend too long on one question</li>
+      <li>Read each question carefully</li>
+      <li>Show your work for calculations</li>
+      <li>Stay calm and don't panic</li>
+      <li>Check your answers at the end</li>
+      <li>Use all the given time</li>
+      <li>Write clearly and neatly</li>
+    </ul>
+
+    <video src="Video/How do me in test time.mp4" controls poster="https://via.placeholder.com/600x340/6ee822/1a3b2e?text=Test+Tips+Video">
+      Your browser does not support the video tag.
+    </video>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="contact-info">
+        <div class="phone-number">📞 Phone: 0111-56-89-17</div>
+        
+        <a href="https://t.me/DilBerGeneralSecondarySchool" target="_blank" rel="noopener noreferrer">
+          <span>Telegram:</span>
+          <img id="z" src="Image/Telegram.jpg" alt="Telegram" width="40" height="40">
+        </a>
+      </div>
+      
+      <p id="m">Powered by Leul Berneh</p>
+    </div>
+  </footer>
+
+  <script>
+    // State management
+    let currentView = 'main';
+
+    function showGrade11() {
+      document.getElementById('a').classList.add('show');
+      document.getElementById('b').classList.remove('show');
+      document.getElementById('c').style.display = 'none';
+      document.getElementById('d').style.display = 'block';
+      currentView = 'grade11';
+    }
+
+    function showGrade12() {
+      document.getElementById('b').classList.add('show');
+      document.getElementById('a').classList.remove('show');
+      document.getElementById('c').style.display = 'none';
+      document.getElementById('d').style.display = 'block';
+      currentView = 'grade12';
+    }
+
+    function goBack() {
+      document.getElementById('a').classList.remove('show');
+      document.getElementById('b').classList.remove('show');
+      document.getElementById('c').style.display = 'flex';
+      document.getElementById('d').style.display = 'none';
+      currentView = 'main';
+    }
+
+    // Video error handling
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+      video.addEventListener('error', function() {
+        console.log('Video failed to load:', this.src);
+        // Optional: show a message to user
+        const errorMsg = document.createElement('p');
+        errorMsg.textContent = 'Video failed to load. Please try again later.';
+        errorMsg.style.color = '#c92a2a';
+        errorMsg.style.textAlign = 'center';
+        this.parentNode.insertBefore(errorMsg, this.nextSibling);
+      });
+
+      // Handle missing video files gracefully
+      if (!video.src || video.src === window.location.href) {
+        video.style.display = 'none';
+        const fallback = document.createElement('p');
+        fallback.textContent = '📹 Video coming soon!';
+        fallback.style.textAlign = 'center';
+        fallback.style.padding = '20px';
+        fallback.style.background = 'rgba(0,0,0,0.1)';
+        fallback.style.borderRadius = '10px';
+        fallback.style.margin = '10px auto';
+        fallback.style.maxWidth = '600px';
+        video.parentNode.insertBefore(fallback, video.nextSibling);
+      }
+    });
+
+    // Handle responsive navigation
+    function adjustNavForMobile() {
+      const nav = document.getElementById('c');
+      if (window.innerWidth <= 768) {
+        nav.style.flexDirection = 'column';
+      } else {
+        nav.style.flexDirection = 'row';
+      }
+    }
+
+    window.addEventListener('load', adjustNavForMobile);
+    window.addEventListener('resize', adjustNavForMobile);
+
+    // Touch-friendly interactions
+    const buttons = document.querySelectorAll('.z, #y');
+    buttons.forEach(button => {
+      button.addEventListener('touchstart', function() {
+        this.style.opacity = '0.7';
+      });
+      button.addEventListener('touchend', function() {
+        this.style.opacity = '1';
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Prevent double-tap zoom on buttons
+    let lastTap = 0;
+    buttons.forEach(button => {
+      button.addEventListener('touchend', function(e) {
+        const currentTime = new Date().getTime();
+        const tapLength = currentTime - lastTap;
+        if (tapLength < 500 && tapLength > 0) {
+          e.preventDefault();
+        }
+        lastTap = currentTime;
+      });
+    });
+
+    // Initial setup
+    document.getElementById('d').style.display = 'none';
+  </script>
+</body>
+</html>

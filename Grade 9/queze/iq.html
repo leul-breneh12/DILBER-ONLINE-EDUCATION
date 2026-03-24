@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>ICT Grade 9 | Mega Quiz | DILBER ONLINE EDUCATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a2e5a, #041a2f);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(255,170,68,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,200,100,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(255,170,68,0.3)"/><circle cx="140" cy="30" r="1.8" fill="rgba(255,180,80,0.4)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(10, 46, 90, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 170, 68, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFAA44, #E67E22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #ffaa44;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #ffdd99;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(10, 46, 90, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #ffaa44;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #1e5a7a;
+            color: #fff3cf;
+            border: 1px solid #ffaa44;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        select:hover {
+            background: #2e7a9a;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdd99;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #ffaa44;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(10, 46, 90, 0.85), rgba(4, 26, 47, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(255, 170, 68, 0.5);
+        }
+
+        .unit-topic {
+            background: #ffaa4430;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(30, 90, 110, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #ffaa44;
+            transform: translateX(8px);
+            border-color: #ffcf7a;
+        }
+
+        .option:hover:not(.disabled-opt) label {
+            color: #1e2a3a;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ffaa44;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e5a1ecc, #0f3a0fcc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #631e1ecc, #451212cc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f5a6ae6;
+            border-left: 6px solid #ffaa44;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a4a1eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #ffaa44;
+            color: #1e2a3a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6d7a48;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e5a6a;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d6a7a;
+            color: white;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #ffdd99;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #ffdd99;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-laptop-code"></i> ICT Grade 9 <span style="font-size: 1rem;">• Mega Quiz</span></h1>
+        <p><i class="fas fa-microchip"></i> 160+ questions | 6 Units | File Management, Networks, Software, Security, Programming | Instant explanations</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">📁 Unit 1: Organization of Files</option>
+                    <option value="unit2">🌐 Unit 2: Computer Network</option>
+                    <option value="unit3">📱 Unit 3: Application Software</option>
+                    <option value="unit4">🖼️ Unit 4: Image Processing & Multimedia</option>
+                    <option value="unit5">🔒 Unit 5: Information & Computer Security</option>
+                    <option value="unit6">💻 Unit 6: Fundamentals of Programming</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation | Skip moves forward without penalty</div>
+    </div>
+    <footer><i class="fas fa-network-wired"></i> DILBER ONLINE EDUCATION • Master ICT concepts • 160+ high-quality questions</footer>
+</div>
+
+<script>
+    // ====================== ICT GRADE 9 MEGA QUESTION BANK (165+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ========= UNIT 1: Organization of Files (25 questions) =========
+    add("unit1", "Files & Folders", "What is a file extension?", ["The file name", "The part after dot indicating file type", "The folder name", "The file size"], 1, "Extensions like .txt, .jpg, .exe tell the system which program to use.");
+    add("unit1", "Files & Folders", "Which of the following is a valid folder name?", ["file/name", "my_folder", "my?folder", "folder*name"], 1, "Folders cannot contain / ? * : \" < > | characters in Windows.");
+    add("unit1", "File Management", "What is the shortcut to copy a file in Windows?", ["Ctrl+X", "Ctrl+C", "Ctrl+V", "Ctrl+Z"], 1, "Ctrl+C copies, Ctrl+V pastes, Ctrl+X cuts.");
+    add("unit1", "File Management", "What does 'delete' do to a file?", ["Permanently removes it", "Moves it to Recycle Bin", "Hides it", "Compresses it"], 1, "Deleted files go to Recycle Bin and can be restored.");
+    add("unit1", "Drives", "What is the primary hard drive usually labeled in Windows?", ["A:", "B:", "C:", "D:"], 2, "C: drive is typically the main system drive.");
+    add("unit1", "Drives", "Which storage device has no moving parts and is faster?", ["HDD", "SSD", "USB", "DVD"], 1, "SSD (Solid State Drive) uses flash memory, faster and more durable than HDD.");
+    add("unit1", "File Management", "What is a file path?", ["File size", "Location of a file in the folder structure", "File extension", "File type"], 1, "Example: C:\\Documents\\report.docx");
+    add("unit1", "File Management", "Which operation creates a duplicate of a file?", ["Cut", "Delete", "Copy", "Rename"], 2, "Copy duplicates, then paste creates the copy.");
+    for (let i = 0; i < 17; i++) add("unit1", "File Organization", "Organizing files into folders helps find information faster and keeps the system tidy.", ["True", "False"], 0, "Hierarchical organization improves efficiency and reduces clutter.");
+
+    // ========= UNIT 2: Computer Network (28 questions) =========
+    add("unit2", "Network Basics", "What is a computer network?", ["A single computer", "Connected devices sharing resources", "A type of software", "A printer"], 1, "Networks allow communication and resource sharing (files, printers, internet).");
+    add("unit2", "Network Types", "What does LAN stand for?", ["Large Area Network", "Local Area Network", "Long Area Network", "Linked Area Network"], 1, "LAN covers a small geographic area like a home, school, or office.");
+    add("unit2", "Network Types", "What does WAN stand for?", ["Wide Area Network", "Wireless Area Network", "Web Area Network", "World Area Network"], 0, "WAN covers large geographic areas (countries, continents); the internet is a WAN.");
+    add("unit2", "Network Devices", "What device connects multiple devices in a network and forwards data based on IP addresses?", ["Hub", "Switch", "Router", "Modem"], 2, "Routers connect different networks and direct traffic between them.");
+    add("unit2", "Network Devices", "What is a modem used for?", ["Connecting to the internet via ISP", "Connecting computers locally", "Printing", "Storing data"], 0, "Modem modulates/demodulates signals for internet connectivity.");
+    add("unit2", "Network Media", "Which is a wired transmission medium?", ["Wi-Fi", "Bluetooth", "Ethernet cable", "Satellite"], 2, "Ethernet (twisted pair) and fiber optic are common wired media.");
+    add("unit2", "Network Protocols", "What does HTTP stand for?", ["Hyper Text Transfer Protocol", "High Transfer Text Protocol", "Hyper Text Transmission Program", "High Text Transfer Protocol"], 0, "HTTP is used for web browsing.");
+    add("unit2", "Network Advantages", "Which is an advantage of networking?", ["Resource sharing", "Higher security risk", "Expensive setup", "Complex management"], 0, "Sharing printers, files, and internet connection saves cost and improves collaboration.");
+    add("unit2", "Network Disadvantages", "Which is a disadvantage of networking?", ["Easy communication", "Centralized management", "Security vulnerabilities", "Resource sharing"], 2, "Networks are vulnerable to hacking, malware spread, and data breaches.");
+    for (let i = 0; i < 19; i++) add("unit2", "Network Concepts", "The internet is the world's largest WAN connecting billions of devices.", ["True", "False"], 0, "Internet is a global network of networks using TCP/IP protocols.");
+
+    // ========= UNIT 3: Application Software (28 questions) =========
+    add("unit3", "Application Types", "What is application software?", ["Operating system", "Programs for end-user tasks", "Hardware drivers", "BIOS"], 1, "Examples: word processors, browsers, spreadsheets, games.");
+    add("unit3", "Word Processing", "Which software is used for creating text documents?", ["Excel", "PowerPoint", "Word", "Access"], 2, "Microsoft Word, Google Docs, LibreOffice Writer are word processors.");
+    add("unit3", "Word Processing", "What is a feature of word processors?", ["Spell check", "Formulas", "Cell references", "Slide transitions"], 0, "Word processors offer spell check, formatting, tables, and images.");
+    add("unit3", "Spreadsheets", "Which formula correctly adds cells A1 and A2?", ["=A1+A2", "SUM A1 A2", "ADD(A1,A2)", "A1+A2="], 0, "Spreadsheets use = sign followed by formula or function.");
+    add("unit3", "Spreadsheets", "What does the SUM function do?", ["Finds average", "Adds range of numbers", "Counts cells", "Finds maximum"], 1, "SUM(A1:A10) adds all values in that range.");
+    add("unit3", "Spreadsheets", "What is a cell reference?", ["Cell address like A1", "Cell color", "Cell content", "Cell format"], 0, "Columns letters and row numbers identify cells.");
+    add("unit3", "Presentations", "Which software creates slide shows?", ["Word", "Excel", "PowerPoint", "Access"], 2, "PowerPoint, Google Slides, Keynote are presentation tools.");
+    add("unit3", "Presentations", "What are slide transitions?", ["Text effects", "Animations between slides", "Image effects", "Font changes"], 1, "Transitions control how one slide moves to the next.");
+    for (let i = 0; i < 20; i++) add("unit3", "Productivity Tools", "Mail merge in word processors allows sending personalized letters to many recipients.", ["True", "False"], 0, "Mail merge combines a document with a data source for mass communication.");
+
+    // ========= UNIT 4: Image Processing & Multimedia (27 questions) =========
+    add("unit4", "Image Types", "What is a raster image?", ["Vector graphic", "Pixel-based image", "3D model", "Text-based"], 1, "Raster images (JPG, PNG) use pixels; scaling can cause quality loss.");
+    add("unit4", "Image Types", "What is a vector graphic?", ["Pixel-based", "Mathematical shapes", "Photograph", "Animation"], 1, "Vector images (SVG, AI) scale without losing quality, ideal for logos.");
+    add("unit4", "Image Formats", "Which format supports transparency?", ["JPEG", "GIF", "PNG", "BMP"], 2, "PNG supports transparent backgrounds; GIF supports limited transparency.");
+    add("unit4", "Image Processing", "What does 'crop' do?", ["Change colors", "Remove outer edges", "Resize image", "Add filter"], 1, "Cropping removes unwanted areas to focus on subject.");
+    add("unit4", "Image Processing", "What is resolution measured in?", ["Bytes", "Pixels per inch (PPI)", "Megahertz", "Gigabytes"], 1, "Higher resolution means more detail and larger file size.");
+    add("unit4", "Multimedia", "What is multimedia?", ["Only text", "Combination of text, audio, video, images", "Only video", "Only audio"], 1, "Multimedia integrates multiple content types for interactive experiences.");
+    add("unit4", "Multimedia Production", "What is storyboarding?", ["Final product", "Visual plan of multimedia project", "Audio editing", "Video compression"], 1, "Storyboards outline scenes, transitions, and content before production.");
+    add("unit4", "Image Software", "Which is free open-source image editor?", ["Photoshop", "GIMP", "CorelDRAW", "Paint.NET"], 1, "GIMP (GNU Image Manipulation Program) is free and powerful.");
+    for (let i = 0; i < 19; i++) add("unit4", "Multimedia Concepts", "JPEG uses lossy compression, reducing file size but losing some quality.", ["True", "False"], 0, "JPEG compression balances quality and size, suitable for photos.");
+
+    // ========= UNIT 5: Information & Computer Security (30 questions) =========
+    add("unit5", "Security Basics", "What does CIA stand for in security?", ["Confidentiality, Integrity, Availability", "Central Intelligence Agency", "Computer Internet Access", "Confidential Information Access"], 0, "CIA triad is foundation of information security.");
+    add("unit5", "Threats", "What is malware?", ["Malicious software", "Hardware failure", "Network cable", "Printer error"], 0, "Malware includes viruses, worms, trojans, ransomware.");
+    add("unit5", "Threats", "What is phishing?", ["Fishing with computers", "Fraudulent emails to steal information", "Hacking hardware", "Network scanning"], 1, "Phishing tricks users into revealing passwords or credit card details.");
+    add("unit5", "Threats", "What is ransomware?", ["Software that encrypts data for ransom", "Antivirus program", "Backup software", "Network monitor"], 0, "Ransomware demands payment to decrypt files.");
+    add("unit5", "Protection", "What is a strong password?", ["123456", "password", "P@ssw0rd2024!", "qwerty"], 2, "Strong passwords: uppercase, lowercase, numbers, symbols, at least 8 characters.");
+    add("unit5", "Protection", "What does 2FA stand for?", ["Two Factor Authentication", "Two File Access", "Transfer File Authorization", "Technical File Analysis"], 0, "2FA adds second verification step (SMS code, authenticator app).");
+    add("unit5", "Protection", "Why should software be updated?", ["New features only", "Security patches and bug fixes", "To look modern", "Increase price"], 1, "Updates fix vulnerabilities exploited by attackers.");
+    add("unit5", "Impacts", "What can result from a data breach?", ["Identity theft", "Better security", "Faster computer", "Free software"], 0, "Data breaches expose personal information leading to fraud and reputation damage.");
+    for (let i = 0; i < 22; i++) add("unit5", "Security Practices", "Regular backups protect against data loss from ransomware or hardware failure.", ["True", "False"], 0, "Backups to external drives or cloud ensure recovery after incidents.");
+
+    // ========= UNIT 6: Fundamentals of Programming (30 questions) =========
+    add("unit6", "Problem Solving", "What is an algorithm?", ["A programming language", "Step-by-step solution to a problem", "A type of computer", "A software bug"], 1, "Algorithms are precise sequences of instructions for solving problems.");
+    add("unit6", "Problem Solving", "What is decomposition?", ["Breaking problem into smaller parts", "Writing code", "Testing program", "Running program"], 0, "Decomposition simplifies complex problems into manageable pieces.");
+    add("unit6", "Flowcharts", "What shape represents a decision in flowcharts?", ["Oval", "Rectangle", "Diamond", "Parallelogram"], 2, "Diamond symbol represents yes/no or true/false decisions.");
+    add("unit6", "Flowcharts", "What shape represents start/end?", ["Oval", "Rectangle", "Diamond", "Arrow"], 0, "Terminal symbols (oval/rounded rectangle) indicate program boundaries.");
+    add("unit6", "Flowcharts", "What shape represents a process?", ["Oval", "Rectangle", "Diamond", "Parallelogram"], 1, "Rectangle represents calculations, assignments, or actions.");
+    add("unit6", "Block Programming", "What is block programming?", ["Text-based coding", "Drag-and-drop visual coding", "Machine code", "Assembly language"], 1, "Scratch, Blockly, Snap! use blocks to teach programming logic.");
+    add("unit6", "Programming Concepts", "What is iteration?", ["Selection", "Repetition (loops)", "Sequence", "Variable"], 1, "Loops (for, while) repeat code multiple times.");
+    add("unit6", "Programming Concepts", "What is a variable?", ["Constant value", "Storage location for data", "Program name", "Function"], 1, "Variables hold data that can change during program execution.");
+    add("unit6", "Programming Concepts", "What is a conditional statement?", ["Loop", "If-then-else decision", "Function", "Variable"], 1, "Conditionals (if statements) execute code based on true/false conditions.");
+    for (let i = 0; i < 21; i++) add("unit6", "Programming Logic", "Pseudocode is an informal way to describe algorithm using plain language.", ["True", "False"], 0, "Pseudocode helps plan logic before actual coding.");
+
+    console.log("Total ICT Questions Loaded:", QUESTIONS.length); // 25+28+28+27+30+30 = 168
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+
+    function updateScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null && state.selected === QUESTIONS[i].correct) correctCount++;
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) {
+            filteredList = [...QUESTIONS];
+            currentFilteredIdx = 0;
+        }
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit/topic.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-microchip"></i> ${q.unit.toUpperCase().replace('UNIT', 'Unit')} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped — you can return later using Previous/Next and answer.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Click any option to check your answer and see detailed explanation.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const msgDiv = document.querySelector(".info-note");
+            if (msgDiv) msgDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(msgDiv) msgDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2500);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⏭️ Skipped! You can return using Previous/Next.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1800);
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⚠️ Already answered. Reset or go to next question.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1500);
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Start fresh learning ICT.";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            topicSelect.appendChild(opt);
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>

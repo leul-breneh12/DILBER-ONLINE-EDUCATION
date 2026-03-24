@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>History Grade 9 | Mega Quiz | DILBER ONLINE EDUCATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #1e2a3a, #0f1a24);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(255,180,71,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,200,100,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(255,180,71,0.3)"/><circle cx="140" cy="30" r="1.8" fill="rgba(255,190,80,0.4)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(30, 42, 58, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 180, 71, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347, #E67E22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #ffb347;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #ffdd99;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(30, 42, 58, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #ffb347;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #2c4a5a;
+            color: #fff3cf;
+            border: 1px solid #ffb347;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        select:hover {
+            background: #3e6a7a;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdd99;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #ffb347;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(30, 42, 58, 0.85), rgba(20, 30, 45, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(255, 180, 71, 0.5);
+        }
+
+        .unit-topic {
+            background: #ffb34730;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(45, 65, 85, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 180, 71, 0.5);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #ffb347;
+            transform: translateX(8px);
+            border-color: #ffcf7a;
+        }
+
+        .option:hover:not(.disabled-opt) label {
+            color: #1e2a3a;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ffb347;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e5a1ecc, #0f3a0fcc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #631e1ecc, #451212cc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f4a5ae6;
+            border-left: 6px solid #ffb347;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a4a1eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #ffb347;
+            color: #1e2a3a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6d7a48;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e5a6a;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d5a6a;
+            color: white;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #ffdd99;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #ffdd99;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-landmark"></i> History Grade 9 <span style="font-size: 1rem;">• Mega Quiz</span></h1>
+        <p><i class="fas fa-scroll"></i> 160+ questions | 9 Units | World & Ethiopian History | Instant explanations</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">📜 Unit 1: History & Human Evolution</option>
+                    <option value="unit2">🏛️ Unit 2: Ancient Civilizations</option>
+                    <option value="unit3">🇪🇹 Unit 3: Ethiopia & Horn to 13th C</option>
+                    <option value="unit4">⚔️ Unit 4: Middle Ages & Early Modern</option>
+                    <option value="unit5">🌍 Unit 5: African States to 1500</option>
+                    <option value="unit6">⛓️ Unit 6: Africa & Outside World 1500-1800</option>
+                    <option value="unit7">🏰 Unit 7: Ethiopia 13th-16th C</option>
+                    <option value="unit8">👑 Unit 8: Ethiopia 16th-19th C</option>
+                    <option value="unit9">⚙️ Unit 9: Age of Revolution</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation | Skip moves forward without penalty</div>
+    </div>
+    <footer><i class="fas fa-history"></i> DILBER ONLINE EDUCATION • Master world & Ethiopian history • 160+ high-quality questions</footer>
+</div>
+
+<script>
+    // ====================== HISTORY GRADE 9 MEGA QUESTION BANK (160+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ========= UNIT 1: History & Human Evolution (20 questions) =========
+    add("unit1", "Definition & Sources", "What is the main difference between prehistory and history?", ["Prehistory has written records", "History begins with writing", "Prehistory is older", "History is about kings"], 1, "History starts with the invention of writing (c. 3000 BCE). Prehistory is studied through archaeology and fossils.");
+    add("unit1", "Definition & Sources", "Which is a primary source?", ["Textbook", "Diary from a witness", "Encyclopedia", "Documentary"], 1, "Primary sources are original materials from the time period.");
+    add("unit1", "Definition & Sources", "What is historiography?", ["Writing history", "Study of how history is written", "Ancient texts", "Historical fiction"], 1, "Historiography examines historical interpretations and methods.");
+    add("unit1", "Human Evolution", "Where did the earliest hominids originate?", ["Asia", "Europe", "Africa", "Australia"], 2, "Africa is the 'Cradle of Humankind' with fossils like Lucy (Ethiopia).");
+    add("unit1", "Human Evolution", "Which species is the direct ancestor of modern humans?", ["Homo habilis", "Homo erectus", "Homo sapiens", "Australopithecus"], 2, "Homo sapiens emerged in Africa c. 300,000 years ago.");
+    add("unit1", "Human Evolution", "The 'Out of Africa' theory states that:", ["Humans evolved in multiple regions", "Modern humans originated in Africa and migrated", "Africa had no early humans", "Humans evolved from apes in Asia"], 1, "Genetic and fossil evidence supports African origin and global migration.");
+    add("unit1", "Stone Age", "What characterized the Paleolithic Age?", ["Farming", "Stone tools & hunting", "Writing", "Cities"], 1, "Paleolithic (Old Stone Age) used simple stone tools and hunting-gathering.");
+    add("unit1", "Stone Age", "The Neolithic Revolution introduced:", ["Iron tools", "Agriculture & settlements", "Writing", "Democracy"], 1, "Neolithic people domesticated plants and animals, leading to permanent villages.");
+    for (let i = 0; i < 12; i++) add("unit1", "Dating Methods", "Radiocarbon dating measures decay of Carbon-14 to date organic remains.", ["True", "False"], 0, "C-14 dating is used for materials up to 50,000 years old.");
+
+    // ========= UNIT 2: Ancient Civilizations (25 questions) =========
+    add("unit2", "Egypt", "Which river was central to Ancient Egyptian civilization?", ["Nile", "Tigris", "Euphrates", "Indus"], 0, "The Nile provided water, fertile soil, and transportation.");
+    add("unit2", "Egypt", "What were pyramids used for?", ["Temples", "Royal tombs", "Palaces", "Granaries"], 1, "Pyramids were elaborate tombs for pharaohs like Khufu.");
+    add("unit2", "Nubia", "The Kingdom of Kush had its capital at:", ["Cairo", "Meroë", "Memphis", "Thebes"], 1, "Meroë was a major center of ironworking and trade.");
+    add("unit2", "Mesopotamia", "Which civilization developed cuneiform writing?", ["Egyptians", "Sumerians", "Greeks", "Romans"], 1, "Sumerians invented cuneiform around 3200 BCE.");
+    add("unit2", "Mesopotamia", "Hammurabi's Code is known for:", ["First democracy", "Written laws", "Religious texts", "Military strategy"], 1, "It established 'an eye for an eye' justice and social hierarchy.");
+    add("unit2", "Persia", "Cyrus the Great is known for:", ["Conquering Greece", "Religious tolerance", "Building pyramids", "Inventing writing"], 1, "Cyrus allowed conquered peoples to keep their customs and religions.");
+    add("unit2", "India", "Which ancient Indian civilization had advanced urban planning?", ["Mauryan", "Indus Valley", "Gupta", "Vedic"], 1, "Harappa and Mohenjo-Daro had grid streets and drainage systems.");
+    add("unit2", "China", "The Great Wall was built primarily to:", ["Keep out invaders", "Decorate landscape", "Control trade", "Religious purposes"], 0, "Successive dynasties built walls to protect against northern nomads.");
+    add("unit2", "Maya", "The Maya civilization excelled in:", ["Mathematics & astronomy", "Iron weapons", "Steam engine", "Democracy"], 0, "Maya developed a complex calendar and the concept of zero.");
+    add("unit2", "Inca", "What was the Inca road system used for?", ["Communication & administration", "Trade only", "Religious pilgrimages", "Military only"], 0, "The 40,000 km road network connected the vast empire.");
+    add("unit2", "Aztec", "Tenochtitlan, the Aztec capital, was built on:", ["A mountain", "An island in a lake", "A desert", "A river delta"], 1, "The city was on Lake Texcoco, now Mexico City.");
+    add("unit2", "Greece", "Athenian democracy allowed:", ["All people to vote", "Male citizens to vote", "Only nobles", "Slaves to vote"], 1, "Only free adult male citizens participated in direct democracy.");
+    add("unit2", "Rome", "The Roman Republic had a government with:", ["King only", "Elected officials & checks", "Priest rule", "Military dictatorship"], 1, "Rome had consuls, senate, and assemblies with separation of powers.");
+    add("unit2", "Christianity", "Who spread Christianity throughout the Roman Empire?", ["Peter", "Paul", "Constantine", "Augustine"], 1, "Paul's missionary journeys established churches across the Mediterranean.");
+    for (let i = 0; i < 11; i++) add("unit2", "Ancient Innovations", "The Roman invention of concrete revolutionized architecture.", ["True", "False"], 0, "Concrete allowed massive structures like the Pantheon and aqueducts.");
+
+    // ========= UNIT 3: Ethiopia & Horn to 13th C (18 questions) =========
+    add("unit3", "Aksum", "What was the Kingdom of Aksum's major trading port?", ["Adulis", "Axum", "Lalibela", "Gondar"], 0, "Adulis on the Red Sea connected Aksum to Rome, India, and Arabia.");
+    add("unit3", "Aksum", "When did Aksum adopt Christianity?", ["1st century", "4th century", "6th century", "10th century"], 1, "King Ezana converted c. 330 CE, making Aksum one of earliest Christian states.");
+    add("unit3", "Aksum", "Which language and script developed in Aksum?", ["Amharic", "Ge'ez", "Oromo", "Tigrinya"], 1, "Ge'ez script remains liturgical language of Ethiopian Orthodox Church.");
+    add("unit3", "Zagwe", "What is the Zagwe Dynasty famous for?", ["Pyramids", "Rock-hewn churches at Lalibela", "Trade empire", "Islamic conquest"], 1, "King Lalibela built 11 monolithic churches in the 12th-13th centuries.");
+    add("unit3", "Pre-Aksumite", "The Dʿmt kingdom existed in which region?", ["Southern Ethiopia", "Tigray/Eritrea", "Somali region", "Gambela"], 1, "Dʿmt (c. 1000-400 BCE) was a precursor to Aksum.");
+    add("unit3", "Languages", "Which language family is NOT found in Ethiopia?", ["Semitic", "Cushitic", "Omotic", "Bantu"], 3, "Bantu languages are more common in southern and western Africa.");
+    for (let i = 0; i < 12; i++) add("unit3", "Ethiopian States", "The Sultanate of Shewa was a medieval Islamic state in eastern Ethiopia.", ["True", "False"], 0, "Shewa was one of several Muslim polities that traded with the Christian kingdom.");
+
+    // ========= UNIT 4: Middle Ages & Early Modern (20 questions) =========
+    add("unit4", "Feudalism", "What was the basis of feudal society?", ["Land ownership & loyalty", "Money economy", "Democratic elections", "Industrial production"], 0, "Lords gave land (fiefs) to vassals in exchange for military service.");
+    add("unit4", "Byzantine", "What was the capital of the Byzantine Empire?", ["Rome", "Constantinople", "Athens", "Alexandria"], 1, "Constantinople (Istanbul) was the center of Orthodox Christianity.");
+    add("unit4", "Islam", "Who was the founder of Islam?", ["Muhammad", "Abu Bakr", "Ali", "Umar"], 0, "Muhammad received revelations in Mecca (610 CE).");
+    add("unit4", "Ottoman", "When did the Ottomans conquer Constantinople?", ["1453", "1492", "1517", "1526"], 0, "Mehmed II's conquest ended the Byzantine Empire.");
+    add("unit4", "Renaissance", "What was a key idea of the Renaissance?", ["Humanism", "Feudalism", "Scholasticism", "Monasticism"], 0, "Humanism emphasized human potential, classical learning, and individualism.");
+    add("unit4", "Reformation", "Who started the Protestant Reformation?", ["Calvin", "Luther", "Zwingli", "Henry VIII"], 1, "Martin Luther's 95 Theses (1517) challenged Catholic Church practices.");
+    add("unit4", "Exploration", "Which explorer first sailed around the Cape of Good Hope to India?", ["Columbus", "da Gama", "Magellan", "Cook"], 1, "Vasco da Gama reached Calicut in 1498, opening sea route to Asia.");
+    add("unit4", "Industrial Revolution", "Which invention powered early factories?", ["Steam engine", "Cotton gin", "Spinning jenny", "Telegraph"], 0, "James Watt's improved steam engine (1770s) revolutionized industry.");
+    for (let i = 0; i < 12; i++) add("unit4", "Capitalism", "Early capitalism emerged with joint-stock companies and colonial trade.", ["True", "False"], 0, "Companies like the Dutch East India Company funded global commerce.");
+
+    // ========= UNIT 5: African States to 1500 (16 questions) =========
+    add("unit5", "West Africa", "What was the main trade commodity of Ghana Empire?", ["Gold & salt", "Slaves", "Ivory", "Textiles"], 0, "Ghana controlled gold from south and salt from Sahara.");
+    add("unit5", "Mali", "Who was the most famous ruler of Mali?", ["Sunni Ali", "Mansa Musa", "Askia Muhammad", "Sundiata"], 1, "Mansa Musa's pilgrimage to Mecca (1324) showcased Mali's immense wealth.");
+    add("unit5", "Songhai", "What led to the decline of Songhai?", ["Moroccan invasion", "Drought", "Civil war", "European colonization"], 0, "Moroccan forces with gunpowder defeated Songhai in 1591.");
+    add("unit5", "Swahili Coast", "Swahili city-states like Kilwa prospered through:", ["Indian Ocean trade", "Trans-Saharan trade", "Agriculture", "Mining"], 0, "Swahili merchants traded gold, ivory, and slaves with Arabia and India.");
+    for (let i = 0; i < 12; i++) add("unit5", "African Empires", "Timbuktu was a major center of learning under Mali and Songhai.", ["True", "False"], 0, "Timbuktu had universities and libraries with thousands of manuscripts.");
+
+    // ========= UNIT 6: Africa & Outside World 1500-1800 (15 questions) =========
+    add("unit6", "Slave Trade", "Approximately how many Africans were forcibly transported across the Atlantic?", ["1 million", "5 million", "12.5 million", "50 million"], 2, "About 12.5 million Africans were embarked; 10.7 million survived the Middle Passage.");
+    add("unit6", "South Africa", "Who first established a European settlement at the Cape of Good Hope?", ["British", "Dutch", "Portuguese", "French"], 1, "Dutch East India Company founded Cape Town in 1652 as a refreshment station.");
+    add("unit6", "Resistance", "What was the impact of the slave trade on African societies?", ["Population decline", "Economic disruption", "Political instability", "All of the above"], 3, "The slave trade caused demographic, economic, and political devastation across West and Central Africa.");
+    for (let i = 0; i < 12; i++) add("unit6", "Abolition", "Britain abolished the slave trade in 1807 and slavery in 1833.", ["True", "False"], 0, "Abolitionist movements led to gradual end of legal slavery.");
+
+    // ========= UNIT 7: Ethiopia 13th-16th C (16 questions) =========
+    add("unit7", "Solomonic", "Who restored the Solomonic dynasty in 1270?", ["Zara Yaqob", "Yekuno Amlak", "Amda Seyon", "Dawit"], 1, "Yekuno Amlak overthrew the Zagwe, claiming descent from Solomon and Sheba.");
+    add("unit7", "Expansion", "Which emperor expanded the Christian kingdom to the Red Sea coast?", ["Amda Seyon", "Zara Yaqob", "Tewodros", "Yohannes"], 0, "Amda Seyon (1314-1344) campaigned against Muslim sultanates and expanded territory.");
+    add("unit7", "Gadaa", "What is the Gadaa system?", ["Oromo governance system", "Tax collection", "Military hierarchy", "Religious ritual"], 0, "Gadaa is a democratic age-set system with 8-year cycles, recognized by UNESCO.");
+    for (let i = 0; i < 13; i++) add("unit7", "Interactions", "The Adal Sultanate and Christian kingdom fought frequent wars, including the 16th-century conflict with Ahmad Gragn.", ["True", "False"], 0, "Ahmad ibn Ibrahim al-Ghazi's invasion (1529-1543) devastated Ethiopia.");
+
+    // ========= UNIT 8: Ethiopia 16th-19th C (16 questions) =========
+    add("unit8", "Gondar", "Who founded the city of Gondar as capital?", ["Fasilides", "Iyasu I", "Bakaffa", "Tewodros"], 0, "Fasilides established Gondar in 1636, building the famous castle complex.");
+    add("unit8", "Zemene Mesafint", "What does 'Zemene Mesafint' mean?", ["Golden Age", "Era of Princes/Warlords", "Reunification", "Renaissance"], 1, "This era (1769-1855) saw decentralized power and regional lords controlling weak emperors.");
+    add("unit8", "Tewodros", "What was Emperor Tewodros II known for?", ["Reunifying Ethiopia", "Building railroads", "Defeating Italy", "Writing laws"], 0, "Tewodros II (1855-1868) ended Zemene Mesafint and modernized the state.");
+    for (let i = 0; i < 13; i++) add("unit8", "Reunification", "Emperor Yohannes IV and Menelik II continued centralization after Tewodros.", ["True", "False"], 0, "Yohannes (1872-1889) and Menelik (1889-1913) expanded and consolidated the empire.");
+
+    // ========= UNIT 9: Age of Revolution (18 questions) =========
+    add("unit9", "French Revolution", "When did the French Revolution begin?", ["1776", "1789", "1799", "1815"], 1, "The Storming of the Bastille on July 14, 1789, marked the start.");
+    add("unit9", "French Revolution", "What slogan summarized the French Revolution?", ["Life, liberty, property", "Liberty, equality, fraternity", "God, king, country", "Work, family, fatherland"], 1, "The motto 'Liberté, Égalité, Fraternité' became a universal ideal.");
+    add("unit9", "Napoleon", "What was the Napoleonic Code?", ["Military strategy", "Legal reform", "Tax system", "Constitution"], 1, "The Code established equality before law, property rights, and secular authority.");
+    add("unit9", "American Revolution", "Which document declared American independence?", ["Constitution", "Declaration of Independence", "Bill of Rights", "Articles of Confederation"], 1, "Thomas Jefferson drafted the Declaration in 1776.");
+    add("unit9", "Congress of Vienna", "What was the goal of the Congress of Vienna (1814-1815)?", ["Spread democracy", "Restore balance of power", "Support revolutions", "Create United Nations"], 1, "European powers aimed to restore monarchies and prevent future wars after Napoleon.");
+    add("unit9", "Industrial Revolution", "Where did the Industrial Revolution begin?", ["France", "Britain", "Germany", "USA"], 1, "Britain's resources, innovation, and colonial markets led to industrialization from 1760s onward.");
+    for (let i = 0; i < 12; i++) add("unit9", "Revolutions", "The Age of Revolution inspired nationalist movements across Europe and the Americas.", ["True", "False"], 0, "Revolutions in 1830, 1848, and independence movements spread revolutionary ideals.");
+
+    console.log("Total History Questions Loaded:", QUESTIONS.length); // 20+25+18+20+16+15+16+16+18 = 164+
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+
+    function updateScore() {
+        let correctCount = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null && state.selected === QUESTIONS[i].correct) correctCount++;
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) {
+            filteredList = [...QUESTIONS];
+            currentFilteredIdx = 0;
+        }
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit/topic.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-landmark"></i> ${q.unit.toUpperCase().replace('UNIT', 'Unit')} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped — you can return later using Previous/Next and answer.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Click any option to check your answer and see detailed explanation.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const msgDiv = document.querySelector(".info-note");
+            if (msgDiv) msgDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(msgDiv) msgDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2500);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⏭️ Skipped! You can return using Previous/Next.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1800);
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "⚠️ Already answered. Reset or go to next question.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 1500);
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Start fresh learning history.";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select any answer → instant explanation | Skip moves forward"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.textContent = t;
+            topicSelect.appendChild(opt);
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>

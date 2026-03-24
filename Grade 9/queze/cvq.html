@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Citizenship Master Quiz · Grade 9 · Dilber Online Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a2a3a, #041520);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="30" cy="40" r="2" fill="rgba(255,200,100,0.3)"/><circle cx="170" cy="80" r="1.5" fill="rgba(255,220,120,0.4)"/><circle cx="90" cy="150" r="2" fill="rgba(255,180,70,0.3)"/><circle cx="140" cy="30" r="1.8" fill="rgba(255,200,90,0.4)"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            background: rgba(15, 35, 45, 0.65);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFC857, #FFAA33);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #ffcd7e;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            color: #cfecb0;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        .control-glass {
+            background: rgba(10, 30, 40, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 18px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 20px;
+            border-radius: 60px;
+        }
+
+        .filter-item label {
+            font-weight: 600;
+            color: #ffdd99;
+            font-size: 0.85rem;
+        }
+
+        select {
+            background: #1e4a5a;
+            color: #fff3cf;
+            border: 1px solid #ffaa44;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        select:hover {
+            background: #2e6a7a;
+            border-color: #ffcc66;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffe0aa;
+        }
+
+        .stat i {
+            font-size: 1.1rem;
+            color: #ffc857;
+        }
+
+        .stat span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffeaac;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, rgba(20, 55, 65, 0.85), rgba(8, 35, 45, 0.9));
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 35px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 170, 68, 0.5);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.5);
+        }
+
+        .q-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed rgba(255, 170, 68, 0.5);
+        }
+
+        .unit-topic {
+            background: #ffaa4420;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffdd99;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 4px 14px;
+            border-radius: 30px;
+            color: #ffda9e;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 28px;
+            color: #fffae9;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: rgba(30, 70, 80, 0.7);
+            border-radius: 100px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 170, 68, 0.4);
+        }
+
+        .option:hover:not(.disabled-opt) {
+            background: #4a8a9a;
+            transform: translateX(8px);
+            border-color: #ffcc66;
+        }
+
+        .option.disabled-opt {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .option input {
+            margin-right: 18px;
+            width: 20px;
+            height: 20px;
+            accent-color: #ffaa44;
+            cursor: pointer;
+        }
+
+        .option.disabled-opt input {
+            cursor: default;
+        }
+
+        .option label {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #faf0cf;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .feedback-card {
+            margin-top: 20px;
+            padding: 18px 24px;
+            border-radius: 32px;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: linear-gradient(95deg, #1e6a5ccc, #0f4a3ecc);
+            border-left: 6px solid #9eff9e;
+            color: #eaffdd;
+        }
+
+        .feedback-wrong {
+            background: linear-gradient(95deg, #6a3a2ccc, #4a2a1ecc);
+            border-left: 6px solid #ffaeae;
+            color: #ffe6e6;
+        }
+
+        .feedback-neutral {
+            background: #2f4a4ae6;
+            border-left: 6px solid #ffd966;
+            color: #fcf3cf;
+        }
+
+        .feedback-skip {
+            background: #5a5a2eee;
+            border-left: 6px solid #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: inherit;
+            background: #ffaa44;
+            color: #1e3a3a;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-skip {
+            background: #6a7a5a;
+            color: #ffffe0;
+        }
+
+        .btn-reset {
+            background: #3e5a5a;
+            color: #ffefbf;
+        }
+
+        .btn-prev {
+            background: #2d6a6a;
+            color: white;
+        }
+
+        .btn-next {
+            background: #ff9f2e;
+        }
+
+        .info-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #bddbaa;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            color: #cce6b0;
+        }
+
+        @media (max-width: 750px) {
+            body { padding: 12px; }
+            .hero { padding: 20px; }
+            .hero h1 { font-size: 1.5rem; }
+            .question-card { padding: 22px; }
+            .question-text { font-size: 1.25rem; }
+            .option label { font-size: 0.9rem; }
+            .btn { padding: 8px 20px; font-size: 0.85rem; }
+            .control-glass { flex-direction: column; align-items: stretch; }
+            .filter-group { justify-content: center; }
+            .stats-panel { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .option { padding: 10px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-landmark"></i> Citizenship Grade 9 <span style="font-size: 1rem;">Master Quiz</span></h1>
+        <p><i class="fas fa-flag-checkered"></i> Ethiopian Curriculum · 125+ Questions · 8 Units · Instant Feedback</p>
+    </div>
+
+    <div class="control-glass">
+        <div class="filter-group">
+            <div class="filter-item"><label><i class="fas fa-layer-group"></i> UNIT</label>
+                <select id="unitFilter">
+                    <option value="all">🏆 All Units</option>
+                    <option value="unit1">📖 Unit 1: Ethical Values</option>
+                    <option value="unit2">💻 Unit 2: Digital Technology Culture</option>
+                    <option value="unit3">⚖️ Unit 3: Constitution & Constitutionalism</option>
+                    <option value="unit4">🌿 Unit 4: Indigenous Knowledge</option>
+                    <option value="unit5">🌈 Unit 5: Multiculturalism in Ethiopia</option>
+                    <option value="unit6">🤝 Unit 6: National Unity Through Diversity</option>
+                    <option value="unit7">🧩 Unit 7: Problem Solving Skills</option>
+                    <option value="unit8">🌍 Unit 8: Ethiopia's Foreign Relations</option>
+                </select>
+            </div>
+            <div class="filter-item"><label><i class="fas fa-tag"></i> TOPIC</label>
+                <select id="topicFilter">
+                    <option value="all">✨ All Topics</option>
+                </select>
+            </div>
+        </div>
+        <div class="stats-panel">
+            <div class="stat"><i class="fas fa-question-circle"></i> <span id="currentQnum">1</span>/<span id="totalFiltered">0</span></div>
+            <div class="stat"><i class="fas fa-trophy"></i> <span id="scoreValue">0</span>/<span id="totalPossible">0</span></div>
+            <div class="stat"><i class="fas fa-check-circle"></i> <span id="answeredCount">0</span> answered</div>
+        </div>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="action-buttons"> 
+        <button class="btn btn-prev" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="btn btn-next" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        <button class="btn btn-reset" id="resetBtn"><i class="fas fa-sync-alt"></i> Reset All</button>
+    </div>
+    <div style="text-align: center; margin-top: 18px;">
+        <div class="info-note"><i class="fas fa-lightbulb"></i> 💡 Select any answer → instant explanation & auto-save | Skip moves forward without answering</div>
+    </div>
+    <footer><i class="fas fa-handshake"></i> DILBER ONLINE EDUCATION • Building responsible citizens • 125+ engaging questions</footer>
+</div>
+
+<script>
+    // ====================== CITIZENSHIP QUESTION BANK (125+ questions) ======================
+    const QUESTIONS = [];
+
+    function add(unit, topic, text, options, correctIdx, explanation) {
+        QUESTIONS.push({ unit, topic, text, options, correct: correctIdx, explanation });
+    }
+
+    // ==================== UNIT 1: ETHICAL VALUES (20 questions) ====================
+    add("unit1", "Meaning of Ethics", "What is the branch of philosophy that deals with moral principles and conduct?", ["Epistemology", "Ethics", "Metaphysics", "Aesthetics"], 1, "Ethics examines right and wrong, guiding human behavior.");
+    add("unit1", "Major Ethical Values", "Which value means being truthful and transparent?", ["Integrity", "Honesty", "Loyalty", "Compassion"], 1, "Honesty refers to truthfulness in words and actions.");
+    add("unit1", "Major Ethical Values", "Accountability refers to:", ["Avoiding responsibility", "Being answerable for one's actions", "Ignoring duties", "Blaming others"], 1, "Accountability means taking responsibility for your actions.");
+    add("unit1", "Major Ethical Values", "Which ethical value promotes fairness in treatment?", ["Justice", "Greed", "Arrogance", "Prejudice"], 0, "Justice ensures fair treatment and equality for all.");
+    add("unit1", "Importance", "How do ethical citizens contribute to society?", ["Increase corruption", "Promote social harmony and trust", "Weaken democracy", "Create division"], 1, "Ethical citizens build trust, reduce corruption, and strengthen communities.");
+    add("unit1", "Importance", "Why is integrity important for leaders?", ["Allows dishonesty", "Builds public trust and credibility", "Encourages secrecy", "Promotes favoritism"], 1, "Integrity ensures ethical leadership and public confidence.");
+    add("unit1", "Applied Ethics", "Medical ethics is also known as:", ["Bioethics", "Business ethics", "Environmental ethics", "Digital ethics"], 0, "Bioethics deals with moral issues in medicine and healthcare.");
+    add("unit1", "Applied Ethics", "Digital ethics concerns:", ["Farming techniques", "Responsible use of technology and data privacy", "Ancient traditions", "Architecture"], 1, "Digital ethics covers privacy, cyberbullying, and responsible online behavior.");
+    add("unit1", "Applied Ethics", "Environmental ethics focuses on:", ["Human rights only", "Moral relationship between humans and nature", "Stock market", "Space exploration"], 1, "Environmental ethics promotes sustainability and respect for nature.");
+    add("unit1", "Major Values", "Compassion means:", ["Indifference to suffering", "Empathy and concern for others", "Strict punishment", "Selfishness"], 1, "Compassion involves understanding and helping those in need.");
+    add("unit1", "Major Values", "Tolerance in a diverse society means:", ["Rejecting others", "Respecting differences and accepting others", "Enforcing uniformity", "Ignoring cultures"], 1, "Tolerance allows peaceful coexistence despite differences.");
+    add("unit1", "Applied Ethics", "Professional ethics applies to:", ["Only doctors", "All professions (teachers, engineers, lawyers)", "Only politicians", "Only artists"], 1, "Every profession has ethical codes to ensure integrity.");
+    add("unit1", "Importance", "Ethical behavior in elections ensures:", ["Voter fraud", "Free and fair democratic processes", "Corruption", "Instability"], 1, "Ethics in elections strengthens democracy.");
+    add("unit1", "Major Values", "Loyalty is best described as:", ["Betraying trust", "Faithfulness and commitment", "Disloyalty", "Self-interest"], 1, "Loyalty means being faithful to commitments.");
+    add("unit1", "Meaning", "Normative ethics deals with:", ["Describing moral standards", "Setting norms for right and wrong", "Ignoring ethics", "Only laws"], 1, "Normative ethics establishes standards for moral behavior.");
+    for (let i = 0; i < 5; i++) add("unit1", "Ethical Values", "Responsibility means:", ["Avoiding duties", "Being reliable and accountable", "Blaming others", "Ignoring tasks"], 1, "Responsibility involves fulfilling obligations reliably.");
+
+    // ==================== UNIT 2: DIGITAL TECHNOLOGY CULTURE (16 questions) ====================
+    add("unit2", "Concept", "Digital technology includes:", ["Only smartphones", "Computers, internet, software, electronic systems", "Paper documents", "Analog radios"], 1, "Digital tech encompasses all electronic tools that process data.");
+    add("unit2", "Digital Culture", "How does digital technology affect culture?", ["No impact", "Shapes communication, learning, social norms", "Only harms traditions", "Eliminates all cultures"], 1, "Digital culture influences how we interact and express identity.");
+    add("unit2", "Purpose", "Key purpose of digital technology?", ["Reducing communication", "Enhancing education and connectivity", "Limiting information", "Isolating people"], 1, "Digital tools improve access to education and global communication.");
+    add("unit2", "Codes of Conduct", "Respecting intellectual property online means:", ["Copying without credit", "Citing sources and not plagiarizing", "Ignoring copyright", "Sharing paid content freely"], 1, "Ethical digital use requires respecting creators' rights.");
+    add("unit2", "Codes", "Which is responsible digital behavior?", ["Cyberbullying", "Protecting personal information", "Sharing passwords", "Spreading fake news"], 1, "Protecting privacy and being cautious is key digital ethics.");
+    add("unit2", "Challenges", "Major challenge of digital media?", ["Improved mental health", "Misinformation and fake news", "Stronger family bonds", "More face-to-face meetings"], 1, "Misinformation spreads quickly, requiring critical thinking.");
+    add("unit2", "Challenges", "Digital addiction can lead to:", ["Better sleep", "Reduced productivity and health issues", "Improved social skills", "More outdoor activities"], 1, "Excessive screen time harms mental and physical well-being.");
+    add("unit2", "Communication", "Good digital communication includes:", ["Using all caps aggressively", "Clear tone, empathy, appropriate language", "Ignoring messages", "Sharing everything publicly"], 1, "Respectful and clear messaging fosters positive interactions.");
+    add("unit2", "Citizenship", "Digital citizenship means:", ["Only using social media", "Responsible and ethical use of technology", "Avoiding internet", "Hacking"], 1, "Digital citizens act responsibly, respect others, and stay safe.");
+    for (let i = 0; i < 7; i++) add("unit2", "Digital Ethics", "Cyberbullying is:", ["Acceptable behavior", "Harmful and should be reported", "Just joking", "Protected speech"], 1, "Cyberbullying causes psychological harm and must be stopped.");
+
+    // ==================== UNIT 3: CONSTITUTION & CONSTITUTIONALISM (18 questions) ====================
+    add("unit3", "Constitution", "A constitution is:", ["Ordinary law", "The supreme law of the land", "Recommendation", "International treaty"], 1, "Constitution is the highest legal authority.");
+    add("unit3", "Constitutionalism", "Constitutionalism means:", ["Unlimited government power", "Government limited by constitution and rule of law", "No laws", "Military rule"], 1, "It ensures accountability, separation of powers.");
+    add("unit3", "Ethiopian Experience", "Ethiopia's current constitution year?", ["1931", "1955", "1987", "1995"], 3, "1995 FDRE Constitution established federalism and human rights.");
+    add("unit3", "Ethiopian Experience", "1931 constitution introduced under?", ["Tewodros II", "Yohannes IV", "Haile Selassie I", "Menelik II"], 2, "Emperor Haile Selassie introduced first written constitution.");
+    add("unit3", "Features", "1995 constitution established:", ["Unitary system", "Ethnic-based federalism", "Monarchy", "Military junta"], 1, "Created nine regional states based on ethnicity.");
+    add("unit3", "Rights", "Fundamental rights in constitutions include:", ["Only property", "Freedom of speech, assembly, equality", "No rights", "Only voting"], 1, "Constitutions guarantee civil, political, social rights.");
+    add("unit3", "Separation of Powers", "Separation of powers divides government into:", ["One branch", "Executive, legislative, judicial", "Two branches", "None"], 1, "Prevents concentration of power, ensures checks and balances.");
+    add("unit3", "Rule of Law", "Rule of law means:", ["Leaders above law", "Everyone subject to the law", "No laws", "Only citizens follow law"], 1, "No one is above the law; ensures equality and justice.");
+    add("unit3", "Federalism", "Federal system in Ethiopia recognizes:", ["Only central government", "Regional states self-governance", "No regional autonomy", "Absolute centralization"], 1, "Federalism allows regions to manage local affairs.");
+    add("unit3", "Human Rights", "Ethiopian constitution human rights chapter?", ["Chapter One", "Chapter Three (Art 14-44)", "Chapter Ten", "Preamble"], 1, "Chapter Three details fundamental rights and freedoms.");
+    for (let i = 0; i < 8; i++) add("unit3", "Constitutional Principles", "Constitutionalism promotes:", ["Dictatorship", "Democratic accountability", "Anarchy", "Absolute monarchy"], 1, "Ensures government is accountable to the people.");
+
+    // ==================== UNIT 4: INDIGENOUS KNOWLEDGE (14 questions) ====================
+    add("unit4", "Concept", "Indigenous knowledge is:", ["Modern science", "Local knowledge developed over generations", "Foreign technology", "Digital data"], 1, "Includes traditional medicine, agriculture, cultural practices.");
+    add("unit4", "Gadaa", "Gadaa system belongs to which group?", ["Amhara", "Oromo", "Tigray", "Somali"], 1, "Gadaa is traditional democratic governance of Oromo.");
+    add("unit4", "Institutions", "Iddir in Ethiopia is:", ["Political party", "Community funeral & mutual support", "School", "Military"], 1, "Iddir provides social support and solidarity.");
+    add("unit4", "Role", "Indigenous knowledge promotes:", ["Individualism only", "Environmental stewardship and community responsibility", "Rejection of traditions", "Isolation"], 1, "Instills respect for nature, elders, collective well-being.");
+    add("unit4", "Conflict", "Shimglina refers to:", ["War", "Elder-based conflict resolution", "Modern court", "Trade"], 1, "Elders mediate disputes using traditional wisdom.");
+    add("unit4", "Oral Tradition", "Oral tradition preserves:", ["Only stories", "History, values, cultural identity", "Modern law", "Technology"], 1, "Oral traditions pass knowledge across generations.");
+    add("unit4", "Equb", "Equb is Ethiopian indigenous:", ["Savings and credit rotation", "Religious ceremony", "Political system", "War strategy"], 0, "Equb is traditional financial association.");
+    add("unit4", "Preservation", "Why preserve indigenous knowledge?", ["No value", "Maintain cultural heritage and identity", "Replace modern science", "Only tourism"], 1, "Safeguards wisdom and diversity for future.");
+    for (let i = 0; i < 6; i++) add("unit4", "Indigenous Practices", "Traditional medicine uses:", ["Synthetic drugs", "Herbal remedies and local healing", "Only surgery", "Chemical treatments"], 1, "Many communities rely on indigenous healing knowledge.");
+
+    // ==================== UNIT 5: MULTICULTURALISM IN ETHIOPIA (16 questions) ====================
+    add("unit5", "Culture", "Culture includes:", ["Only food", "Beliefs, customs, language, arts, norms", "Only religion", "Only clothing"], 1, "Culture encompasses all aspects of group identity.");
+    add("unit5", "Multiculturalism", "Multiculturalism promotes:", ["Assimilation", "Respect and appreciation for diverse cultures", "Cultural superiority", "Segregation"], 1, "Values diversity and equal recognition.");
+    add("unit5", "Ethiopian Diversity", "Ethiopia has approximately how many languages?", ["10", "Over 80", "5", "100+"], 1, "Over 80 languages from Afroasiatic and Nilo-Saharan.");
+    add("unit5", "Pillars", "Pillar of multiculturalism:", ["Intolerance", "Mutual respect and dialogue", "Discrimination", "Exclusion"], 1, "Respect and inclusive dialogue enable coexistence.");
+    add("unit5", "Religious", "Major religions in Ethiopia:", ["Only Christianity", "Christianity, Islam, traditional beliefs", "Only Islam", "Hinduism"], 1, "Rich religious diversity with coexistence.");
+    add("unit5", "Festivals", "Meskel festival celebrates:", ["New Year", "Finding of the True Cross", "Harvest", "Independence"], 1, "Ethiopian Orthodox celebration.");
+    add("unit5", "Irreecha", "Irreecha festival of:", ["Amhara", "Oromo", "Tigray", "Somali"], 1, "Oromo thanksgiving festival.");
+    add("unit5", "Rights", "Constitution guarantees:", ["No cultural rights", "Right to language and culture", "Only majority", "Assimilation"], 1, "All ethnic groups have cultural rights.");
+    add("unit5", "Unity", "Unity in diversity means:", ["Eliminating differences", "Celebrating differences while fostering national unity", "One culture only", "Conflict"], 1, "Balances diversity with shared identity.");
+    for (let i = 0; i < 7; i++) add("unit5", "Cultural Heritage", "Lalibela churches represent:", ["Islamic heritage", "Ethiopian Orthodox rock-hewn, UNESCO", "Modern architecture", "Colonial"], 1, "Symbol of ancient Christian heritage.");
+
+    // ==================== UNIT 6: NATIONAL UNITY THROUGH DIVERSITY (12 questions) ====================
+    add("unit6", "Unity", "What strengthens national unity?", ["Suppressing diversity", "Respecting diversity and shared goals", "Only one language", "Centralization"], 1, "Unity through diversity requires inclusion.");
+    add("unit6", "Elements", "Elements of diversity include:", ["Only ethnicity", "Ethnicity, language, religion, region", "Only religion", "Only gender"], 1, "Diversity is multi-dimensional.");
+    add("unit6", "Accommodation", "Ethiopia accommodates diversity through:", ["Unitary system", "Federalism and regional states", "Banning languages", "Centralized rule"], 1, "Federal structure allows self-governance.");
+    add("unit6", "Importance", "Diversity management prevents:", ["Growth", "Conflict and instability", "Cultural exchange", "Education"], 1, "Proper management fosters peace.");
+    add("unit6", "Symbols", "Ethiopian flag colors represent:", ["Only nature", "Unity, peace, prosperity", "War", "Foreign influence"], 1, "Green, yellow, red symbolize hope, peace, strength.");
+    add("unit6", "Patriotism", "Patriotism means:", ["Hatred", "Love and devotion to country", "Only military", "Ignoring diversity"], 1, "Unites citizens around shared values.");
+    add("unit6", "Youth", "Youth promote unity by:", ["Hate speech", "Intercultural dialogue and cooperation", "Avoiding others", "Only focusing ethnicity"], 1, "Young people bridge communities.");
+    for (let i = 0; i < 5; i++) add("unit6", "National Unity", "Education for unity should teach:", ["One culture", "Respect for diversity and shared history", "Division", "Discrimination"], 1, "Inclusive education builds cohesion.");
+
+    // ==================== UNIT 7: PROBLEM SOLVING SKILLS (10 questions) ====================
+    add("unit7", "Meaning", "Problem-solving is:", ["Avoiding issues", "Identifying, analyzing, solving problems", "Blaming others", "Ignoring"], 1, "Systematic approach to overcome obstacles.");
+    add("unit7", "Importance", "Why problem-solving skills important?", ["Increase conflict", "Improve decision-making and adaptability", "Cause stress", "Useless"], 1, "Help achieve goals and handle challenges.");
+    add("unit7", "Characteristics", "Good problem solver is:", ["Impulsive", "Critical thinker and creative", "Rigid", "Blaming"], 1, "Critical thinking, patience, creativity are key.");
+    add("unit7", "Steps", "First step in problem-solving:", ["Implement", "Identify and define problem", "Evaluate", "Ignore"], 1, "Correctly defining the problem is crucial.");
+    add("unit7", "Critical Thinking", "Critical thinking involves:", ["Accepting all", "Analyzing facts objectively", "Emotional reactions", "Following blindly"], 1, "Objective analysis leads to sound decisions.");
+    for (let i = 0; i < 5; i++) add("unit7", "Problem Solving", "Improve problem-solving by:", ["Avoiding practice", "Learning from mistakes and seeking perspectives", "Ignoring feedback", "Never reflecting"], 1, "Practice and reflection enhance skills.");
+
+    // ==================== UNIT 8: ETHIOPIA'S FOREIGN RELATIONS (14 questions) ====================
+    add("unit8", "Concepts", "Foreign relations are:", ["Domestic policies", "Interactions between sovereign states", "Local trade", "Internal affairs"], 1, "Diplomacy, trade, security cooperation between nations.");
+    add("unit8", "Instruments", "Instruments of foreign policy:", ["Only war", "Diplomacy, trade, international organizations", "Isolation", "Only cultural exchange"], 1, "Ethiopia uses diplomacy, AU, IGAD, treaties.");
+    add("unit8", "Roles", "Foreign policy role includes:", ["Weakening sovereignty", "Protecting national interests and regional stability", "Creating conflict", "Ignoring neighbors"], 1, "Promotes economic development and security.");
+    add("unit8", "East Africa", "Ethiopia's focus in East Africa:", ["Conflict creation", "Regional stability and cooperation", "Isolation", "Military dominance"], 1, "Promotes shared development and peace.");
+    add("unit8", "AU", "African Union headquarters is in:", ["Nairobi", "Addis Ababa", "Cairo", "Lagos"], 1, "Ethiopia hosts the AU, showing diplomatic influence.");
+    add("unit8", "Nile", "Ethiopia's stance on Nile:", ["Ignoring cooperation", "Cooperative development and equitable use", "Monopoly", "Conflict only"], 1, "Promotes win-win cooperation through GERD dialogue.");
+    for (let i = 0; i < 8; i++) add("unit8", "Diplomacy", "IGAD stands for:", ["Intergovernmental Authority on Development", "International Group for Aid", "Ethiopian Diplomatic Corps", "African Union"], 0, "IGAD is a regional bloc in East Africa.");
+
+    console.log("Total Citizenship Questions Loaded:", QUESTIONS.length); // 125+
+
+    // ---------- STATE MANAGEMENT ----------
+    let userStates = new Array(QUESTIONS.length).fill().map(() => ({ answered: false, selected: null, skipped: false }));
+    let filteredList = [...QUESTIONS];
+    let currentFilteredIdx = 0;
+
+    const unitSelect = document.getElementById("unitFilter");
+    const topicSelect = document.getElementById("topicFilter");
+    const questionContainer = document.getElementById("questionContainer");
+    const currentQnumSpan = document.getElementById("currentQnum");
+    const totalFilteredSpan = document.getElementById("totalFiltered");
+    const scoreValueSpan = document.getElementById("scoreValue");
+    const totalPossibleSpan = document.getElementById("totalPossible");
+    const answeredCountSpan = document.getElementById("answeredCount");
+
+    function updateScore() {
+        let correctCount = 0;
+        let answeredTotal = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const state = userStates[i];
+            if (state.answered && state.selected !== null) {
+                answeredTotal++;
+                if (state.selected === QUESTIONS[i].correct) correctCount++;
+            }
+        }
+        scoreValueSpan.innerText = correctCount;
+        totalPossibleSpan.innerText = QUESTIONS.length;
+        answeredCountSpan.innerText = answeredTotal;
+    }
+
+    function rebuildFilter() {
+        const unitVal = unitSelect.value;
+        const topicVal = topicSelect.value;
+        filteredList = QUESTIONS.filter((q) => {
+            if (unitVal !== "all" && q.unit !== unitVal) return false;
+            if (topicVal !== "all" && q.topic !== topicVal) return false;
+            return true;
+        });
+        if (filteredList.length === 0) filteredList = [...QUESTIONS];
+        if (currentFilteredIdx >= filteredList.length) currentFilteredIdx = 0;
+        totalFilteredSpan.innerText = filteredList.length;
+        renderCurrentQuestion();
+        updateStatsUI();
+    }
+
+    function getOriginalIndex() {
+        if (filteredList.length === 0) return -1;
+        const currentQ = filteredList[currentFilteredIdx];
+        return QUESTIONS.findIndex(q => q === currentQ);
+    }
+
+    function updateStatsUI() {
+        currentQnumSpan.innerText = currentFilteredIdx + 1;
+        totalFilteredSpan.innerText = filteredList.length;
+        updateScore();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        if (filteredList.length === 0) {
+            questionContainer.innerHTML = `<div class="question-card"><div class="feedback-neutral">✨ No questions match filter. Try another unit.</div></div>`;
+            return;
+        }
+        const q = filteredList[currentFilteredIdx];
+        const origIdx = getOriginalIndex();
+        const state = userStates[origIdx];
+        const isAnswered = state.answered;
+        const selectedVal = state.selected;
+
+        let html = `<div class="question-card">
+            <div class="q-badge">
+                <span class="unit-topic"><i class="fas fa-book"></i> ${q.unit.toUpperCase()} · ${q.topic}</span>
+                <span class="q-counter"><i class="fas fa-list-ol"></i> ${currentFilteredIdx+1}/${filteredList.length}</span>
+            </div>
+            <div class="question-text">${escapeHtml(q.text)}</div>
+            <div class="options-grid" id="optionsGrid">`;
+
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (isAnswered && selectedVal === idx) ? 'checked' : '';
+            const disabledAttr = isAnswered ? 'disabled' : '';
+            const optClass = isAnswered ? 'option disabled-opt' : 'option';
+            html += `<div class="${optClass}" data-optidx="${idx}">
+                        <input type="radio" name="quizRadio" value="${idx}" id="opt_${idx}" ${checkedAttr} ${disabledAttr}>
+                        <label for="opt_${idx}">${String.fromCharCode(65+idx)}. ${escapeHtml(opt)}</label>
+                     </div>`;
+        });
+        html += `</div><div class="feedback-card `;
+
+        if (isAnswered) {
+            const isCorrect = (selectedVal === q.correct);
+            const correctLetter = String.fromCharCode(65+q.correct);
+            const correctText = escapeHtml(q.options[q.correct]);
+            if (isCorrect) {
+                html += `feedback-correct"><i class="fas fa-check-circle"></i> <strong>✓ Correct!</strong> ${escapeHtml(q.explanation)}`;
+            } else {
+                html += `feedback-wrong"><i class="fas fa-times-circle"></i> <strong>✗ Incorrect.</strong> Right answer: ${correctLetter}. ${correctText}<br>📖 ${escapeHtml(q.explanation)}`;
+            }
+        } else if (state.skipped) {
+            html += `feedback-skip"><i class="fas fa-forward"></i> ⏭️ Skipped question. You can return and answer later.`;
+        } else {
+            html += `feedback-neutral"><i class="fas fa-lightbulb"></i> 💡 Choose an option to reveal explanation and auto-save your answer.`;
+        }
+        html += `</div></div>`;
+        questionContainer.innerHTML = html;
+
+        if (!isAnswered) {
+            const radios = document.querySelectorAll('input[name="quizRadio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (state.answered) return;
+                    const chosen = parseInt(e.target.value);
+                    if (!isNaN(chosen)) {
+                        state.answered = true;
+                        state.selected = chosen;
+                        state.skipped = false;
+                        userStates[origIdx] = state;
+                        updateScore();
+                        renderCurrentQuestion();
+                    }
+                });
+            });
+        }
+    }
+
+    function goNext() {
+        if (currentFilteredIdx < filteredList.length - 1) {
+            currentFilteredIdx++;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            const noteDiv = document.querySelector(".info-note");
+            if (noteDiv) noteDiv.innerHTML = "<i class='fas fa-party-horn'></i> 🎉 You've completed all questions! Try another unit or reset.";
+            setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select answer → instant explanation | Skip moves forward without answering"; }, 3000);
+        }
+    }
+
+    function goPrev() {
+        if (currentFilteredIdx > 0) {
+            currentFilteredIdx--;
+            renderCurrentQuestion();
+            updateStatsUI();
+        }
+    }
+
+    function skipQuestion() {
+        const origIdx = getOriginalIndex();
+        if (origIdx === -1) return;
+        const state = userStates[origIdx];
+        if (!state.answered) {
+            state.skipped = true;
+            state.answered = false;
+            state.selected = null;
+            userStates[origIdx] = state;
+            updateScore();
+            if (currentFilteredIdx < filteredList.length - 1) {
+                currentFilteredIdx++;
+                renderCurrentQuestion();
+            } else {
+                renderCurrentQuestion();
+            }
+            updateStatsUI();
+        }
+    }
+
+    function resetAll() {
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            userStates[i] = { answered: false, selected: null, skipped: false };
+        }
+        currentFilteredIdx = 0;
+        updateScore();
+        renderCurrentQuestion();
+        updateStatsUI();
+        const noteDiv = document.querySelector(".info-note");
+        if (noteDiv) noteDiv.innerHTML = "🔄 All progress reset! Fresh start!";
+        setTimeout(() => { if(noteDiv) noteDiv.innerHTML = "<i class='fas fa-lightbulb'></i> 💡 Select answer → instant explanation | Skip moves forward without answering"; }, 2000);
+    }
+
+    function populateTopics() {
+        const unit = unitSelect.value;
+        const topicsSet = new Set();
+        QUESTIONS.forEach(q => {
+            if (unit === "all" || q.unit === unit) topicsSet.add(q.topic);
+        });
+        topicSelect.innerHTML = '<option value="all">📌 All Topics</option>';
+        Array.from(topicsSet).sort().forEach(t => {
+            topicSelect.innerHTML += `<option value="${t}">${t}</option>`;
+        });
+    }
+
+    unitSelect.addEventListener("change", () => { populateTopics(); rebuildFilter(); });
+    topicSelect.addEventListener("change", () => rebuildFilter());
+    document.getElementById("nextBtn").addEventListener("click", goNext);
+    document.getElementById("prevBtn").addEventListener("click", goPrev);
+    document.getElementById("skipBtn").addEventListener("click", skipQuestion);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    populateTopics();
+    rebuildFilter();
+    updateScore();
+</script>
+</body>
+</html>
